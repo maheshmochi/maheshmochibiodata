@@ -1,15 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import {
-  ArrowDown,
-  Github,
-  Linkedin,
-  Download
-} from 'lucide-react';
-
+import { ArrowDown, Github, Linkedin, Download } from 'lucide-react';
 import FloatingLaptopContainer from './FloatingLaptop';
 import TerminalModal from './TerminalModal';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export default function Hero() {
   const { t } = useTranslation();
@@ -17,305 +12,156 @@ export default function Hero() {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  const [typingSpeed, setTypingSpeed] = useState(120);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
-  // ==========================================
-  // Mahesh's Roles
-  // ==========================================
   const roles = [
     'Frontend Developer',
     'React.js Developer',
     'JavaScript Developer',
-    'B.Sc. IT Student'
+    'B.Sc. IT Student',
   ];
 
   useEffect(() => {
     const ticker = setTimeout(() => {
-      handleTyping();
+      const i = loopNum % roles.length;
+      const fullText = roles[i];
+
+      setText(
+        isDeleting
+          ? fullText.substring(0, text.length - 1)
+          : fullText.substring(0, text.length + 1)
+      );
+
+      setTypingSpeed(isDeleting ? 35 : 120);
+
+      if (!isDeleting && text === fullText) {
+        setTimeout(() => {
+          setIsDeleting(true);
+        }, 1600);
+      } else if (isDeleting && text === '') {
+        setIsDeleting(false);
+        setLoopNum((prev) => prev + 1);
+      }
     }, typingSpeed);
 
     return () => clearTimeout(ticker);
   }, [text, isDeleting]);
 
-  const handleTyping = () => {
-    const i = loopNum % roles.length;
-    const fullText = roles[i];
-
-    setText(
-      isDeleting
-        ? fullText.substring(0, text.length - 1)
-        : fullText.substring(0, text.length + 1)
-    );
-
-    setTypingSpeed(isDeleting ? 30 : 150);
-
-    if (!isDeleting && text === fullText) {
-      setTimeout(() => {
-        setIsDeleting(true);
-      }, 1500);
-    } else if (isDeleting && text === '') {
-      setIsDeleting(false);
-      setLoopNum(loopNum + 1);
-    }
-  };
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-24 pb-12 px-6">
-
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center z-10">
-
-        {/* ==========================================
-            LEFT SIDE: CONTENT
-        =========================================== */}
-        <div className="text-left relative z-10 order-2 lg:order-1 flex flex-col items-start pt-10 lg:pt-0">
-
-          {/* Glow Behind Text */}
-          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-64 h-64 bg-[#9d4edd] blur-[120px] rounded-full opacity-30 pointer-events-none" />
-
-          {/* Greeting */}
-          <motion.p
-            className="text-white/60 font-mono tracking-widest text-sm md:text-base uppercase mb-4"
-            initial={{
-              opacity: 0,
-              y: 20
-            }}
-            animate={{
-              opacity: 1,
-              y: 0
-            }}
-            transition={{
-              duration: 0.8
-            }}
-          >
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-6"
+    >
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center z-10">
+        {/* LEFT SIDE: CONTENT */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="text-left relative z-10 order-2 lg:order-1 flex flex-col items-start pt-6 lg:pt-0"
+        >
+          <p className="text-white/60 font-mono tracking-widest text-xs md:text-sm uppercase mb-3">
             {t('hero.greeting')}
-          </motion.p>
+          </p>
 
-          {/* Name */}
-          <motion.h1
-            className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-bold mb-4 tracking-tight text-white leading-tight"
-            initial={{
-              opacity: 0,
-              x: -30
-            }}
-            animate={{
-              opacity: 1,
-              x: 0
-            }}
-            transition={{
-              duration: 1,
-              type: 'spring'
-            }}
-          >
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-4 tracking-tight text-white leading-[1.08]">
             Mahesh
             <br />
-            <span className="text-gradient">
-              Mochi
-            </span>
-          </motion.h1>
+            <span className="text-gradient">Mochi</span>
+          </h1>
 
-          {/* Typing Role */}
-          <motion.div
-            className="h-10 md:h-12 mb-8 flex items-center font-mono text-lg md:text-2xl text-white/90"
-            initial={{
-              opacity: 0
-            }}
-            animate={{
-              opacity: 1
-            }}
-            transition={{
-              delay: 0.5,
-              duration: 0.8
-            }}
-          >
-            <span className="mr-3 text-[#9d4edd]">
+          <div className="h-10 md:h-11 mb-6 flex items-center font-mono text-base md:text-xl text-white/90">
+            <span className="mr-3 text-[#60a5fa] [.light_&]:text-[#2563eb]">
               &gt;
             </span>
+            <span>{text}</span>
+            <span className="ml-1 inline-block w-2.5 h-5 bg-[#2563eb] translate-y-0.5" />
+          </div>
 
-            <span>
-              {text}
-            </span>
+          <p className="text-white/60 max-w-md text-base leading-relaxed mb-8">
+            I’m a B.Sc. IT student at HNGU passionate about Frontend Development.
+            I build responsive web applications using React.js, JavaScript,
+            HTML5, and CSS3 while continuously learning and improving through
+            real-world projects.
+          </p>
 
-            <span className="animate-pulse ml-1 inline-block w-3 h-6 md:w-4 md:h-7 bg-[#9d4edd] translate-y-0.5" />
-          </motion.div>
-
-          {/* Description */}
-          <motion.p
-            className="text-white/60 max-w-md text-base md:text-lg mb-10 leading-relaxed"
-            initial={{
-              opacity: 0,
-              y: 20
-            }}
-            animate={{
-              opacity: 1,
-              y: 0
-            }}
-            transition={{
-              delay: 0.7,
-              duration: 0.8
-            }}
-          >
-            I’m a B.Sc. IT student at HNGU passionate about
-            Frontend Development. I build responsive web
-            applications using React.js, JavaScript, HTML5,
-            and CSS3 while continuously learning and improving
-            through real-world projects.
-          </motion.p>
-
-          {/* Buttons */}
-          <motion.div
-            className="flex flex-col sm:flex-row items-center gap-6"
-            initial={{
-              opacity: 0,
-              y: 20
-            }}
-            animate={{
-              opacity: 1,
-              y: 0
-            }}
-            transition={{
-              delay: 0.8,
-              duration: 0.8
-            }}
-          >
-
-            {/* Projects Button */}
+          {/* Consistent Buttons */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
             <a
               href="#projects"
-              className="px-8 py-3.5 rounded-full bg-white text-black font-semibold hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all flex items-center justify-center"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('#projects');
+              }}
+              className="btn-primary"
             >
               {t('hero.cta')}
             </a>
 
-            {/* Resume Button */}
             <a
               href="/resume/deep_resume.pdf"
               download
-              className="px-8 py-3.5 rounded-full glass-panel border border-white/20 text-white font-medium hover:border-[#9d4edd]/50 hover:bg-[#9d4edd]/10 transition-colors flex items-center justify-center gap-2 group"
+              className="btn-secondary group"
             >
               <Download
-                size={18}
-                className="text-white/70 group-hover:text-[#9d4edd] transition-colors"
+                size={17}
+                className="text-white/70 group-hover:text-white transition-colors"
               />
-
               Resume
             </a>
+          </div>
 
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            className="flex gap-4 mt-8"
-            initial={{
-              opacity: 0
-            }}
-            animate={{
-              opacity: 1
-            }}
-            transition={{
-              delay: 1,
-              duration: 0.8
-            }}
-          >
-
-            {/* GitHub */}
+          {/* Consistent Social Icons */}
+          <div className="flex gap-3 mt-7">
             <a
               href="https://github.com/maheshmochi"
               aria-label="GitHub Profile"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white/70 hover:text-[#e0c3fc] hover:border-[#9d4edd]/50 transition-colors hover:shadow-[0_0_15px_rgba(157,78,221,0.3)]"
+              className="icon-btn"
             >
-              <Github
-                size={20}
-                aria-hidden="true"
-              />
+              <Github size={18} aria-hidden="true" />
             </a>
 
-            {/* LinkedIn */}
             <a
               href="https://www.linkedin.com/in/maheshmochi"
               aria-label="LinkedIn Profile"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full glass-panel flex items-center justify-center text-white/70 hover:text-[#e0c3fc] hover:border-[#9d4edd]/50 transition-colors hover:shadow-[0_0_15px_rgba(157,78,221,0.3)]"
+              className="icon-btn"
             >
-              <Linkedin
-                size={20}
-                aria-hidden="true"
-              />
+              <Linkedin size={18} aria-hidden="true" />
             </a>
-
-          </motion.div>
-
-        </div>
-
-        {/* ==========================================
-            RIGHT SIDE: 3D LAPTOP
-        =========================================== */}
-        <motion.div
-          className="h-[50vh] lg:h-[80vh] w-full relative order-1 lg:order-2"
-          initial={{
-            opacity: 0,
-            scale: 0.9
-          }}
-          animate={{
-            opacity: 1,
-            scale: 1
-          }}
-          transition={{
-            duration: 1.5,
-            delay: 0.2,
-            ease: 'easeOut'
-          }}
-        >
-
-          <FloatingLaptopContainer
-            onLaptopClick={() =>
-              setIsTerminalOpen(true)
-            }
-          />
-
+          </div>
         </motion.div>
 
+        {/* RIGHT SIDE: 3D LAPTOP */}
+        <motion.div
+          className="h-[46vh] lg:h-[74vh] w-full relative order-1 lg:order-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+        >
+          <FloatingLaptopContainer
+            onLaptopClick={() => setIsTerminalOpen(true)}
+          />
+        </motion.div>
       </div>
 
-      {/* ==========================================
-          SCROLL DOWN BUTTON
-      =========================================== */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/30 animate-bounce cursor-pointer hover:text-white transition-colors"
-        onClick={() =>
-          document
-            .getElementById('about')
-            ?.scrollIntoView({
-              behavior: 'smooth'
-            })
-        }
-        initial={{
-          opacity: 0
-        }}
-        animate={{
-          opacity: 1
-        }}
-        transition={{
-          delay: 1.5,
-          duration: 1
-        }}
+      <button
+        type="button"
+        aria-label="Scroll to About section"
+        className="hidden sm:inline-flex absolute bottom-6 left-1/2 -translate-x-1/2 text-white/40 cursor-pointer hover:text-white transition-colors"
+        onClick={() => scrollToSection('#about')}
       >
-        <ArrowDown size={24} />
-      </motion.div>
+        <ArrowDown size={22} />
+      </button>
 
-      {/* ==========================================
-          TERMINAL MODAL
-      =========================================== */}
       <TerminalModal
         isOpen={isTerminalOpen}
-        onClose={() =>
-          setIsTerminalOpen(false)
-        }
+        onClose={() => setIsTerminalOpen(false)}
       />
-
     </section>
   );
 }

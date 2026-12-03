@@ -1,4 +1,3 @@
-
 import { motion } from 'motion/react';
 import {
   GraduationCap,
@@ -8,7 +7,7 @@ import {
   ArrowUpRight,
   Sparkles,
 } from 'lucide-react';
-
+import { scrollToSection } from '../utils/scrollToSection';
 import './Journey.css';
 
 const journey = [
@@ -62,14 +61,12 @@ export default function Journey() {
   return (
     <section className="journey-section" id="journey">
       <div className="journey-container">
-
-        {/* Heading */}
         <motion.div
           className="journey-heading"
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
         >
           <span className="journey-eyebrow">
             <Sparkles size={14} />
@@ -81,12 +78,11 @@ export default function Journey() {
           </h2>
 
           <p>
-            My academic background, programming foundations,
-            and continuous learning journey in web development.
+            My academic background, programming foundations, and continuous
+            learning journey in web development.
           </p>
         </motion.div>
 
-        {/* Timeline */}
         <div className="journey-timeline">
           <div className="journey-line" />
 
@@ -97,25 +93,18 @@ export default function Journey() {
               <motion.article
                 className="journey-item"
                 key={item.number}
-                initial={{ opacity: 0, y: 35 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.12,
-                }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: index * 0.06 }}
               >
                 <div className="journey-marker">
                   <span>{item.number}</span>
                 </div>
 
                 <div className="journey-card">
-
                   <div className="journey-card-top">
-                    <span className="journey-date">
-                      {item.date}
-                    </span>
-
+                    <span className="journey-date">{item.date}</span>
                     <span className="journey-status">
                       <span />
                       {item.status}
@@ -123,16 +112,13 @@ export default function Journey() {
                   </div>
 
                   <div className="journey-card-main">
-
                     <div className="journey-icon">
-                      <ItemIcon size={23} strokeWidth={1.7} />
+                      <ItemIcon size={21} strokeWidth={1.75} />
                     </div>
 
                     <div className="journey-content">
                       <h3>{item.title}</h3>
-
                       <h4>{item.subtitle}</h4>
-
                       <p>{item.description}</p>
 
                       <div className="journey-tags">
@@ -143,9 +129,8 @@ export default function Journey() {
                     </div>
 
                     <span className="journey-arrow">
-                      <ArrowUpRight size={19} />
+                      <ArrowUpRight size={18} />
                     </span>
-
                   </div>
                 </div>
               </motion.article>
@@ -153,31 +138,34 @@ export default function Journey() {
           })}
         </div>
 
-        {/* Bottom CTA */}
         <motion.div
           className="journey-bottom"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.45 }}
         >
           <div>
             <span>THE JOURNEY CONTINUES</span>
-
             <h3>Learning Beyond the Frontend.</h3>
-
             <p>
-              Exploring frontend, backend, and database
-              technologies while continuously improving my skills.
+              Exploring frontend, backend, and database technologies while
+              continuously improving my skills.
             </p>
           </div>
 
-          <a href="#contact">
-            Let's Connect
-            <ArrowUpRight size={17} />
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('#contact');
+            }}
+            className="btn-primary whitespace-nowrap"
+          >
+            Let&apos;s Connect
+            <ArrowUpRight size={16} />
           </a>
         </motion.div>
-
       </div>
     </section>
   );

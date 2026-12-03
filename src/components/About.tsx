@@ -1,4 +1,3 @@
-
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import {
@@ -12,6 +11,7 @@ import {
   Braces,
   Zap,
 } from 'lucide-react';
+import { scrollToSection } from '../utils/scrollToSection';
 
 const cards = [
   {
@@ -20,15 +20,13 @@ const cards = [
     title: 'Frontend Engineering',
     desc: 'Building modern, responsive, and interactive interfaces using React.js, JavaScript, HTML5, and CSS3.',
     tags: ['React.js', 'JavaScript', 'Tailwind CSS'],
-    color: '#a855f7',
   },
   {
     number: '02',
     icon: Code2,
     title: 'Modern Web Development',
-    desc: 'Creating seamless web experiences with reusable components, modern UI architecture, and smooth animations.',
-    tags: ['UI/UX', 'Responsive UI', 'Animations'],
-    color: '#8b5cf6',
+    desc: 'Creating seamless web experiences with reusable components, modern UI architecture, and clean layouts.',
+    tags: ['UI/UX', 'Responsive UI', 'Components'],
   },
   {
     number: '03',
@@ -36,7 +34,6 @@ const cards = [
     title: 'Backend & Database',
     desc: 'Working with PHP and MySQL to develop functional applications with authentication and database integration.',
     tags: ['PHP', 'MySQL', 'API'],
-    color: '#c084fc',
   },
   {
     number: '04',
@@ -44,27 +41,8 @@ const cards = [
     title: 'Learning & Building',
     desc: 'Exploring new technologies, strengthening programming fundamentals, and building real-world projects.',
     tags: ['DSA', 'Problem Solving', 'Projects'],
-    color: '#d946ef',
   },
 ];
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 45 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: 'easeOut' as const },
-  },
-};
 
 export default function About() {
   const { t } = useTranslation();
@@ -72,74 +50,50 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative z-10 overflow-hidden px-6 py-28 md:py-36"
+      className="relative z-10 overflow-hidden px-6 py-24 border-t border-white/[0.06]"
     >
-      {/* Background Effects */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-20 left-[-150px] w-[350px] h-[350px] rounded-full bg-purple-600/10 blur-[120px]" />
-        <div className="absolute bottom-10 right-[-150px] w-[350px] h-[350px] rounded-full bg-violet-500/10 blur-[120px]" />
-        <div
-          className="absolute inset-0 opacity-[0.035]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
-            backgroundSize: '55px 55px',
-            maskImage:
-              'linear-gradient(to bottom, transparent, black 20%, black 80%, transparent)',
-          }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto">
-
-        {/* Section Heading */}
+      <div className="relative max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 35 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-4xl mx-auto mb-20"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-purple-500/25 bg-purple-500/[0.08] mb-7">
-            <Sparkles size={14} className="text-purple-400" />
-            <span className="text-[11px] tracking-[0.22em] uppercase font-semibold text-purple-300">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] mb-6">
+            <Sparkles size={14} className="text-[#60a5fa] [.light_&]:text-[#2563eb]" />
+            <span className="text-[11px] tracking-[0.18em] uppercase font-semibold text-white/75">
               About Me / Developer
             </span>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-bold text-white tracking-tight leading-tight mb-7">
+          <h2 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight leading-tight mb-5">
             {t('about.title')}
             <br />
-            <span className="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-violet-500 bg-clip-text text-transparent">
-              Beyond The Code.
-            </span>
+            <span className="text-gradient">Beyond The Code.</span>
           </h2>
 
-          <p className="text-white/60 text-base md:text-lg leading-[1.9] max-w-3xl mx-auto">
-            I'm Mahesh, a B.Sc. IT student at Hemchandracharya North Gujarat
-            University (HNGU), graduating in 2027. I'm passionate about
-            Frontend Development and enjoy building modern, responsive web
-            applications using React.js and JavaScript. I'm continuously
-            strengthening my programming fundamentals, learning Data
-            Structures and Algorithms (DSA), and improving my skills through
-            real-world projects.
+          <p className="text-white/60 text-base leading-[1.8]">
+            I&apos;m Mahesh Mochi, a B.Sc. IT student at Hemchandracharya North
+            Gujarat University (HNGU), graduating in 2027. I&apos;m passionate
+            about Frontend Development and enjoy building modern, responsive web
+            applications using React.js and JavaScript. I&apos;m continuously
+            strengthening my programming fundamentals, learning Data Structures
+            and Algorithms (DSA), and improving my skills through real-world
+            projects.
           </p>
 
-          {/* Status */}
-          <div className="flex flex-wrap justify-center items-center gap-4 mt-9">
-            <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/[0.04] border border-white/10">
-              <span className="relative flex w-2 h-2">
-                <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-70 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-green-400" />
-              </span>
-              <span className="text-xs text-white/75">
-                Currently Learning & Building
+          <div className="flex flex-wrap justify-center items-center gap-3 mt-7">
+            <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span className="text-xs text-white/75 font-medium">
+                Currently Learning &amp; Building
               </span>
             </div>
 
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.04] border border-white/10">
-              <GraduationCap size={15} className="text-purple-400" />
-              <span className="text-xs text-white/75">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10">
+              <GraduationCap size={15} className="text-[#60a5fa] [.light_&]:text-[#2563eb]" />
+              <span className="text-xs text-white/75 font-medium">
                 B.Sc. IT · HNGU · 2027
               </span>
             </div>
@@ -148,198 +102,160 @@ export default function About() {
 
         {/* Developer Code Card */}
         <motion.div
-          initial={{ opacity: 0, y: 25, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
           className="max-w-3xl mx-auto mb-20"
         >
-          <div className="relative rounded-2xl border border-white/10 bg-[#111019]/80 backdrop-blur-xl overflow-hidden shadow-[0_20px_80px_rgba(139,92,246,0.08)]">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.07]">
+          <div className="glass-panel rounded-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08]">
               <div className="flex gap-2">
-                <span className="w-3 h-3 rounded-full bg-red-400/80" />
-                <span className="w-3 h-3 rounded-full bg-yellow-400/80" />
-                <span className="w-3 h-3 rounded-full bg-green-400/80" />
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-500/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-500/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-500/70" />
               </div>
-              <span className="text-xs text-white/35 font-mono">
+              <span className="text-xs text-white/40 font-mono">
                 developer.ts
               </span>
-              <Braces size={17} className="text-purple-400" />
+              <Braces size={16} className="text-[#60a5fa] [.light_&]:text-[#2563eb]" />
             </div>
 
-            <div className="p-6 md:p-8 font-mono text-sm md:text-base leading-9 overflow-x-auto">
-              <p className="text-white/30">// A little about me</p>
+            <div className="p-6 md:p-8 font-mono text-sm md:text-base leading-8 overflow-x-auto">
+              <p className="text-white/35">// A little about me</p>
               <p>
-                <span className="text-purple-400">const</span>{' '}
-                <span className="text-sky-300">developer</span>{' '}
-                <span className="text-white">= {'{'}</span>
+                <span className="text-[#60a5fa] [.light_&]:text-[#2563eb]">const</span>{' '}
+                <span className="text-white">developer</span>{' '}
+                <span className="text-white/70">= {'{'}</span>
               </p>
               <p className="pl-6">
-                <span className="text-fuchsia-300">name</span>
-                <span className="text-white">: </span>
-                <span className="text-green-300">"Mahesh"</span>,
+                <span className="text-white/60">name: </span>
+                <span className="text-emerald-400 [.light_&]:text-emerald-700">&quot;Mahesh Mochi&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-fuchsia-300">role</span>
-                <span className="text-white">: </span>
-                <span className="text-green-300">"Frontend Developer"</span>,
+                <span className="text-white/60">role: </span>
+                <span className="text-emerald-400 [.light_&]:text-emerald-700">&quot;Frontend Developer&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-fuchsia-300">education</span>
-                <span className="text-white">: </span>
-                <span className="text-green-300">"B.Sc. IT"</span>,
+                <span className="text-white/60">education: </span>
+                <span className="text-emerald-400 [.light_&]:text-emerald-700">&quot;B.Sc. IT&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-fuchsia-300">passion</span>
-                <span className="text-white">: </span>
-                <span className="text-green-300">"Building Experiences"</span>,
+                <span className="text-white/60">passion: </span>
+                <span className="text-emerald-400 [.light_&]:text-emerald-700">&quot;Building Experiences&quot;</span>,
               </p>
               <p className="pl-6">
-                <span className="text-fuchsia-300">mindset</span>
-                <span className="text-white">: </span>
-                <span className="text-green-300">"Always Learning"</span>
+                <span className="text-white/60">mindset: </span>
+                <span className="text-emerald-400 [.light_&]:text-emerald-700">&quot;Always Learning&quot;</span>
               </p>
-              <p className="text-white">{'};'}</p>
+              <p className="text-white/70">{'};'}</p>
             </div>
           </div>
         </motion.div>
 
-        {/* Skills Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10"
-        >
+        {/* Expertise Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
           <div>
-            <p className="text-purple-400 text-xs tracking-[0.25em] uppercase font-bold mb-3">
+            <p className="text-[#60a5fa] [.light_&]:text-[#2563eb] text-xs tracking-[0.2em] uppercase font-semibold mb-2">
               What I Do
             </p>
-            <h3 className="text-3xl md:text-4xl font-bold text-white">
-              My Expertise<span className="text-purple-400">.</span>
+            <h3 className="text-3xl md:text-4xl font-display font-bold text-white">
+              My Expertise<span className="text-[#2563eb]">.</span>
             </h3>
           </div>
 
-          <p className="text-sm text-white/40 max-w-sm leading-relaxed">
+          <p className="text-sm text-white/50 max-w-sm leading-relaxed">
             Exploring technologies and turning creative ideas into meaningful
             digital experiences.
           </p>
-        </motion.div>
+        </div>
 
         {/* Expertise Cards */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-70px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
-        >
-          {cards.map((card) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {cards.map((card, idx) => {
             const Icon = card.icon;
 
             return (
-              <motion.div
+              <motion.article
                 key={card.number}
-                variants={cardVariants}
-                whileHover={{
-                  y: -10,
-                  rotateX: 3,
-                  rotateY: -3,
-                  transition: { duration: 0.3 },
-                }}
-                style={{ transformStyle: 'preserve-3d' }}
-                className="group relative rounded-2xl border border-white/[0.09] bg-gradient-to-b from-white/[0.055] to-white/[0.015] p-7 overflow-hidden transition-all duration-500 hover:border-purple-400/40 hover:shadow-[0_20px_60px_rgba(139,92,246,0.12)]"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                className="glass-panel group rounded-2xl p-6 hover:-translate-y-1 hover:border-white/20 flex flex-col justify-between"
               >
-                {/* Hover Glow */}
-                <div
-                  className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-[70px] opacity-0 group-hover:opacity-25 transition-opacity duration-500"
-                  style={{ backgroundColor: card.color }}
-                />
+                <div>
+                  <div className="flex items-center justify-between mb-7">
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center border border-white/10 bg-white/[0.04] text-[#60a5fa] [.light_&]:text-[#2563eb] transition-transform duration-200 group-hover:scale-105">
+                      <Icon size={21} strokeWidth={1.75} />
+                    </div>
 
-                <div className="relative flex items-center justify-between mb-10">
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center border"
-                    style={{
-                      backgroundColor: `${card.color}15`,
-                      borderColor: `${card.color}40`,
-                    }}
-                  >
-                    <Icon
-                      size={26}
-                      style={{ color: card.color }}
-                      strokeWidth={1.7}
-                    />
+                    <span className="text-xs font-mono text-white/35">
+                      /{card.number}
+                    </span>
                   </div>
 
-                  <span className="text-sm font-mono text-white/25 group-hover:text-purple-300 transition-colors">
-                    /{card.number}
-                  </span>
+                  <h4 className="text-lg font-bold text-white mb-2.5">
+                    {card.title}
+                  </h4>
+
+                  <p className="text-sm text-white/55 leading-relaxed">
+                    {card.desc}
+                  </p>
                 </div>
 
-                <h4 className="relative text-xl font-bold text-white mb-4 group-hover:text-purple-200 transition-colors">
-                  {card.title}
-                </h4>
-
-                <p className="relative text-sm text-white/50 leading-[1.8] min-h-[105px]">
-                  {card.desc}
-                </p>
-
-                <div className="relative flex flex-wrap gap-2 mt-7">
+                <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
                   {card.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] tracking-wide text-white/55 px-2.5 py-1.5 rounded-md bg-white/[0.045] border border-white/[0.07] group-hover:border-purple-400/20 transition-colors"
+                      className="text-[11px] font-mono text-white/60 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-
-                <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-gradient-to-r from-purple-500 to-fuchsia-400 group-hover:w-full transition-all duration-500" />
-              </motion.div>
+              </motion.article>
             );
           })}
-        </motion.div>
+        </div>
 
         {/* Bottom CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mt-20 relative rounded-3xl overflow-hidden border border-purple-500/20 bg-gradient-to-r from-purple-500/[0.10] via-[#171021] to-fuchsia-500/[0.08] p-8 md:p-12"
+          transition={{ duration: 0.45 }}
+          className="mt-16 glass-panel rounded-2xl p-8 md:p-10"
         >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 blur-[100px] rounded-full" />
-
-          <div className="relative flex flex-col md:flex-row items-center justify-between gap-7">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 text-purple-300 text-xs tracking-[0.2em] uppercase mb-4">
+              <div className="flex items-center gap-2 text-[#60a5fa] [.light_&]:text-[#2563eb] text-xs tracking-[0.16em] uppercase font-semibold mb-2">
                 <Zap size={14} />
                 <span>Have an idea?</span>
               </div>
 
-              <h3 className="text-2xl md:text-4xl font-bold text-white mb-3">
-                Let's Build Something Amazing.
+              <h3 className="text-2xl md:text-3xl font-display font-bold text-white mb-2">
+                Let&apos;s Build Something Amazing.
               </h3>
 
-              <p className="text-sm text-white/50">
+              <p className="text-sm text-white/55">
                 Turning imagination into interactive digital experiences.
               </p>
             </div>
 
-            <motion.a
+            <a
               href="#contact"
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.96 }}
-              className="flex items-center gap-3 px-7 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 text-white text-sm font-semibold shadow-lg shadow-purple-900/30 hover:shadow-purple-500/30 transition-shadow whitespace-nowrap"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('#contact');
+              }}
+              className="btn-primary whitespace-nowrap"
             >
-              Let's Connect
-              <ArrowUpRight size={18} />
-            </motion.a>
+              Let&apos;s Connect
+              <ArrowUpRight size={17} />
+            </a>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

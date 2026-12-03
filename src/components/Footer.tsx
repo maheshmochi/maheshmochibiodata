@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'motion/react';
 import {
   Github,
@@ -9,30 +8,14 @@ import {
   Code2,
   Heart,
 } from 'lucide-react';
-
+import { scrollToSection } from '../utils/scrollToSection';
 import './footer.css';
 
 const socialLinks = [
-  {
-    name: 'GitHub',
-    href: 'https://github.com/maheshmochi',
-    icon: Github,
-  },
-  {
-    name: 'LinkedIn',
-    href: 'https://linkedin.com/in/maheshmochi',
-    icon: Linkedin,
-  },
-  {
-    name: 'Instagram',
-    href: 'https://instagram.com/maheshmochi18',
-    icon: Instagram,
-  },
-  {
-    name: 'YouTube',
-    href: 'https://www.youtube.com/@Maheshcodes18',
-    icon: Youtube,
-  },
+  { name: 'GitHub', href: 'https://github.com/maheshmochi', icon: Github },
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/maheshmochi', icon: Linkedin },
+  { name: 'Instagram', href: 'https://instagram.com/maheshmochi18', icon: Instagram },
+  { name: 'YouTube', href: 'https://www.youtube.com/@Maheshcodes18', icon: Youtube },
 ];
 
 const quickLinks = [
@@ -46,41 +29,41 @@ const quickLinks = [
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <footer className="footer">
-      {/* Background */}
-      <div className="footer-glow footer-glow-left" />
-      <div className="footer-glow footer-glow-right" />
-
       <div className="footer-container">
-        {/* Main Footer */}
         <div className="footer-main">
           {/* Brand */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.4 }}
             className="footer-brand"
           >
-            <a href="#home" className="footer-logo">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
+              }}
+              className="footer-logo"
+            >
               <span className="footer-logo-box">M</span>
 
               <span className="footer-logo-text">
                 <strong>MAHESH</strong>
-                <small>FRONTEND DEVELOPER</small>
+                <small>DEVELOPER</small>
               </span>
             </a>
 
             <p className="footer-description">
-              B.Sc. IT student at HNGU passionate about Frontend Development,
-              React.js, JavaScript and building responsive web experiences.
+              Mahesh Mochi — B.Sc. IT student at HNGU passionate about Frontend
+              Development, React.js, JavaScript and building responsive web
+              experiences.
             </p>
 
             <div className="footer-code-line">
@@ -91,17 +74,24 @@ export default function Footer() {
 
           {/* Quick Links */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.4, delay: 0.06 }}
             className="footer-column"
           >
             <h3>Quick Links</h3>
 
             <div className="footer-links">
               {quickLinks.map((link) => (
-                <a key={link.name} href={link.href}>
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(link.href);
+                  }}
+                >
                   <span>{link.name}</span>
                   <span className="footer-link-arrow">→</span>
                 </a>
@@ -111,16 +101,16 @@ export default function Footer() {
 
           {/* Connect */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.12 }}
             className="footer-column"
           >
             <h3>Connect</h3>
 
             <p className="footer-connect-text">
-              Let's connect and build something meaningful together.
+              Let&apos;s connect and build something meaningful together.
             </p>
 
             <div className="footer-socials">
@@ -128,18 +118,16 @@ export default function Footer() {
                 const Icon = social.icon;
 
                 return (
-                  <motion.a
+                  <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="footer-social"
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
+                    className="icon-btn"
                   >
-                    <Icon size={18} />
-                  </motion.a>
+                    <Icon size={17} />
+                  </a>
                 );
               })}
             </div>
@@ -153,31 +141,25 @@ export default function Footer() {
           </motion.div>
         </div>
 
-        {/* Divider */}
         <div className="footer-divider" />
 
-        {/* Bottom */}
         <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Mahesh. All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} Mahesh Mochi. All rights reserved.</p>
 
           <p className="footer-made">
             Made with
             <Heart size={14} />
-            & code
+            &amp; code
           </p>
 
-          <motion.button
+          <button
             type="button"
             onClick={scrollToTop}
-            className="footer-top-button"
-            whileHover={{ y: -3 }}
-            whileTap={{ scale: 0.95 }}
+            className="icon-btn footer-top-btn"
             aria-label="Back to top"
           >
-            <ArrowUp size={18} />
-          </motion.button>
+            <ArrowUp size={17} />
+          </button>
         </div>
       </div>
     </footer>

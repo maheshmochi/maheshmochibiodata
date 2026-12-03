@@ -1,4 +1,4 @@
-import React, { FormEvent, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { motion } from 'motion/react';
 import { Send, Mail, CheckCircle2, AlertCircle } from 'lucide-react';
 
@@ -8,7 +8,6 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     setIsSending(true);
     setStatus('idle');
 
@@ -40,53 +39,42 @@ export default function ContactForm() {
   return (
     <section
       id="contact-form"
-      className="relative py-24 px-6 overflow-hidden"
+      className="relative py-24 px-6 overflow-hidden border-t border-white/[0.08]"
     >
-      {/* Background Glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#9d4edd]/10 blur-[120px] rounded-full" />
-      </div>
-
       <div className="relative max-w-5xl mx-auto">
-        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
           className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 mb-5 rounded-full border border-[#9d4edd]/30 bg-[#9d4edd]/10 text-[#d8b4fe] text-sm">
-            <Mail size={16} />
-            Let's Connect
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full border border-white/10 bg-white/[0.04] text-[#60a5fa] [.light_&]:text-[#2563eb] text-xs font-semibold tracking-wider uppercase">
+            <Mail size={14} />
+            Let&apos;s Connect
           </div>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
             Have a project in mind?
           </h2>
 
           <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
-            Feel free to send me a message. I'll get back to you as soon as
+            Feel free to send me a message. I&apos;ll get back to you as soon as
             possible.
           </p>
         </motion.div>
 
-        {/* Form */}
         <motion.form
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="max-w-3xl mx-auto p-6 md:p-8 rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-2xl"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="glass-panel max-w-3xl mx-auto p-6 md:p-8 rounded-2xl"
         >
-          {/* Name + Email */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
-              <label
-                htmlFor="name"
-                className="block mb-2 text-sm text-gray-300"
-              >
+              <label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-300">
                 Your Name
               </label>
 
@@ -96,15 +84,12 @@ export default function ContactForm() {
                 type="text"
                 required
                 placeholder="Enter your name"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#9d4edd]/60 focus:ring-2 focus:ring-[#9d4edd]/20"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
               />
             </div>
 
             <div>
-              <label
-                htmlFor="email"
-                className="block mb-2 text-sm text-gray-300"
-              >
+              <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-300">
                 Your Email
               </label>
 
@@ -114,17 +99,13 @@ export default function ContactForm() {
                 type="email"
                 required
                 placeholder="you@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#9d4edd]/60 focus:ring-2 focus:ring-[#9d4edd]/20"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
               />
             </div>
           </div>
 
-          {/* Subject */}
           <div className="mt-5">
-            <label
-              htmlFor="subject"
-              className="block mb-2 text-sm text-gray-300"
-            >
+            <label htmlFor="subject" className="block mb-2 text-sm font-medium text-gray-300">
               Subject
             </label>
 
@@ -134,16 +115,12 @@ export default function ContactForm() {
               type="text"
               required
               placeholder="What would you like to discuss?"
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#9d4edd]/60 focus:ring-2 focus:ring-[#9d4edd]/20"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
             />
           </div>
 
-          {/* Message */}
           <div className="mt-5">
-            <label
-              htmlFor="message"
-              className="block mb-2 text-sm text-gray-300"
-            >
+            <label htmlFor="message" className="block mb-2 text-sm font-medium text-gray-300">
               Message
             </label>
 
@@ -151,15 +128,14 @@ export default function ContactForm() {
               id="message"
               name="message"
               required
-              rows={6}
+              rows={5}
               placeholder="Write your message..."
-              className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 outline-none resize-none transition focus:border-[#9d4edd]/60 focus:ring-2 focus:ring-[#9d4edd]/20"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none resize-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
             />
           </div>
 
-          {/* Status */}
           {status === 'success' && (
-            <div className="mt-5 flex items-center gap-2 text-green-400 text-sm">
+            <div className="mt-5 flex items-center gap-2 text-emerald-500 text-sm">
               <CheckCircle2 size={18} />
               Message sent successfully!
             </div>
@@ -172,14 +148,13 @@ export default function ContactForm() {
             </div>
           )}
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={isSending}
-            className="mt-7 w-full md:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#9d4edd] hover:bg-[#8b3fc4] text-white font-medium transition-all duration-300 hover:shadow-[0_0_30px_rgba(157,78,221,0.35)] disabled:opacity-60 disabled:cursor-not-allowed"
+            className="btn-primary mt-7 w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isSending ? 'Sending...' : 'Send Message'}
-            {!isSending && <Send size={17} />}
+            {!isSending && <Send size={16} />}
           </button>
 
           <p className="mt-4 text-xs text-gray-500">

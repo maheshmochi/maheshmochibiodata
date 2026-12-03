@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
@@ -12,8 +11,8 @@ import {
   ArrowUpRight,
   Sparkles,
 } from 'lucide-react';
-
 import { useTheme } from '../context/ThemeContext';
+import { scrollToSection } from '../utils/scrollToSection';
 import './Navbar.css';
 
 export default function Navbar() {
@@ -25,7 +24,6 @@ export default function Navbar() {
   const [languageOpen, setLanguageOpen] = useState(false);
 
   const languageRef = useRef<HTMLDivElement>(null);
-
   const currentLanguage = i18n.language.split('-')[0];
 
   const languages = [
@@ -42,24 +40,27 @@ export default function Navbar() {
     { name: t('nav.contact'), href: '#contact' },
   ];
 
-  // Scroll Effect
+  const mobileSectionLinks = [
+    { name: 'Home', href: '#home' },
+    { name: t('nav.about'), href: '#about' },
+    { name: 'Journey', href: '#journey' },
+    { name: t('nav.skills'), href: '#skills' },
+    { name: t('nav.projects'), href: '#projects' },
+    { name: 'Certificates', href: '#certificates' },
+    { name: t('nav.experience'), href: '#experience' },
+    { name: 'GitHub Activity', href: '#github' },
+    { name: 'Terminal', href: '#terminal' },
+    { name: 'Contact Form', href: '#contact-form' },
+    { name: t('nav.contact'), href: '#contact' },
+  ];
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 30);
     handleScroll();
-
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Escape Key + Resize
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -76,14 +77,12 @@ export default function Navbar() {
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('resize', handleResize);
-
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
     };
   }, []);
 
-  // Outside Click
   useEffect(() => {
     const handleOutsideClick = (event: PointerEvent) => {
       if (
@@ -95,38 +94,21 @@ export default function Navbar() {
     };
 
     document.addEventListener('pointerdown', handleOutsideClick);
-
-    return () => {
-      document.removeEventListener('pointerdown', handleOutsideClick);
-    };
+    return () => document.removeEventListener('pointerdown', handleOutsideClick);
   }, []);
 
-  // Language Change
   const changeLanguage = (lng: string) => {
     void i18n.changeLanguage(lng);
     setLanguageOpen(false);
     setMobileOpen(false);
   };
 
-  // Navigation
-  const handleNavigation = (href: string) => {
+  const handleNavigation = (href: string, fromMobile = false) => {
     setMobileOpen(false);
     setLanguageOpen(false);
 
     if (href.startsWith('#')) {
-      const target = document.querySelector(href);
-
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      } else if (href === '#home') {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth',
-        });
-      }
+      scrollToSection(href, fromMobile ? 80 : 0);
     }
   };
 
@@ -134,26 +116,20 @@ export default function Navbar() {
     theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   return (
-    <header
-      className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}
-    >
+    <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
       <div className="navbar-container">
-
-        {/* LOGO */}
         <a
           href="#home"
           className="navbar-logo"
-          onClick={() => handleNavigation('#home')}
-          aria-label="Mahesh Home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavigation('#home', mobileOpen);
+          }}
+          aria-label="Mahesh Mochi Home"
         >
-          <motion.div
-            className="navbar-logo-icon"
-            whileHover={{ rotate: 8, scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
-          >
+          <div className="navbar-logo-icon">
             <span>M</span>
-            <div className="logo-glow" />
-          </motion.div>
+          </div>
 
           <div className="navbar-brand">
             <span className="brand-name">MAHESH</span>
@@ -161,24 +137,22 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* DESKTOP NAVIGATION */}
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navLinks.map((link, index) => (
-            <motion.a
+          {navLinks.map((link) => (
+            <a
               key={link.href}
               href={link.href}
-              onClick={() => handleNavigation(link.href)}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigation(link.href);
+              }}
               className="nav-link"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.07, duration: 0.4 }}
             >
               {link.name}
               <span className="nav-link-line" />
-            </motion.a>
+            </a>
           ))}
 
-          {/* LANGUAGE DROPDOWN */}
           <div className="language-wrapper" ref={languageRef}>
             <button
               type="button"
@@ -190,9 +164,8 @@ export default function Navbar() {
               aria-expanded={languageOpen}
               aria-haspopup="menu"
             >
-              <Globe size={17} />
+              <Globe size={16} />
               <span>{currentLanguage.toUpperCase()}</span>
-
               <ChevronDown
                 size={14}
                 className={languageOpen ? 'chevron-open' : ''}
@@ -203,15 +176,13 @@ export default function Navbar() {
               {languageOpen && (
                 <motion.div
                   className="language-dropdown"
-                  initial={{ opacity: 0, y: 12, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.16 }}
                   role="menu"
                 >
-                  <div className="dropdown-heading">
-                    Select Language
-                  </div>
+                  <div className="dropdown-heading">Select Language</div>
 
                   {languages.map((language) => (
                     <button
@@ -226,7 +197,6 @@ export default function Navbar() {
                       }`}
                     >
                       <span>{language.label}</span>
-
                       {currentLanguage === language.code && (
                         <span className="language-check">✓</span>
                       )}
@@ -237,117 +207,72 @@ export default function Navbar() {
             </AnimatePresence>
           </div>
 
-          {/* THEME TOGGLE */}
-          <motion.button
+          <button
             type="button"
             className="nav-action theme-toggle"
             onClick={toggleTheme}
-            whileHover={{ scale: 1.08, rotate: 8 }}
-            whileTap={{ scale: 0.9 }}
             aria-label={themeLabel}
             title={themeLabel}
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {theme === 'dark' ? (
-                <motion.span
-                  key="sun"
-                  initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
-                >
-                  <Sun size={19} />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="moon"
-                  initial={{ opacity: 0, rotate: 90, scale: 0.5 }}
-                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotate: -90, scale: 0.5 }}
-                >
-                  <Moon size={19} />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </motion.button>
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
         </nav>
 
-        {/* MOBILE ACTIONS */}
         <div className="mobile-actions">
-
-          {/* MOBILE THEME */}
-          <motion.button
+          <button
             type="button"
             className="nav-action mobile-theme"
             onClick={toggleTheme}
-            whileTap={{ scale: 0.9 }}
             aria-label={themeLabel}
           >
-            {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
-          </motion.button>
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
 
-          {/* MENU BUTTON */}
-          <motion.button
+          <button
             type="button"
             className={`nav-action mobile-menu-button ${
               mobileOpen ? 'menu-active' : ''
             }`}
             onClick={() => setMobileOpen((open) => !open)}
-            whileTap={{ scale: 0.9 }}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={mobileOpen ? 'close' : 'menu'}
-                initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
-              >
-                {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
 
-      {/* MOBILE MENU */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-navigation"
             className="mobile-menu"
-            initial={{ opacity: 0, height: 0, y: -10 }}
-            animate={{ opacity: 1, height: 'auto', y: 0 }}
-            exit={{ opacity: 0, height: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: 'easeInOut' }}
           >
             <nav className="mobile-nav-links" aria-label="Mobile navigation">
-              {navLinks.map((link, index) => (
-                <motion.a
+              {mobileSectionLinks.map((link, index) => (
+                <button
                   key={link.href}
-                  href={link.href}
-                  onClick={() => handleNavigation(link.href)}
-                  initial={{ opacity: 0, x: -15 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.06 }}
+                  type="button"
+                  onClick={() => handleNavigation(link.href, true)}
                   className="mobile-nav-link"
                 >
                   <span className="mobile-link-number">
-                    0{index + 1}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
-
                   <span>{link.name}</span>
-
-                  <ArrowUpRight size={17} className="mobile-link-arrow" />
-                </motion.a>
+                  <ArrowUpRight size={16} className="mobile-link-arrow" />
+                </button>
               ))}
             </nav>
 
-            {/* MOBILE LANGUAGE */}
             <div className="mobile-language">
               <div className="mobile-language-heading">
-                <Globe size={16} />
+                <Globe size={15} />
                 <span>Language</span>
               </div>
 
@@ -369,11 +294,10 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* MOBILE FOOTER */}
             <div className="mobile-menu-footer">
               <div>
                 <Sparkles size={14} />
-                <span>MAHESH · DEVELOPER</span>
+                <span>MAHESH MOCHI · DEVELOPER</span>
               </div>
 
               <span className="mobile-status">

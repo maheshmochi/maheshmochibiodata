@@ -1,30 +1,25 @@
 import { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Html, Float, ContactShadows, Environment } from '@react-three/drei';
+import { Html, ContactShadows, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Simple syntax highlighting for the portfolio screen
 function syntaxHighlight(code: string) {
   return code
-    .replace(/const|let|var|function/g, '<span style="color: #bb9af7">$&</span>')
-    .replace(/".*?"/g, '<span style="color: #9ece6a">$&</span>')
+    .replace(/const|let|var|function/g, '<span style="color: #93c5fd">$&</span>')
+    .replace(/".*?"/g, '<span style="color: #34d399">$&</span>')
     .replace(
       /developer|name|role|passion|goal|skills|education|focus|status|mode|theme|journey/g,
-      '<span style="color: #7aa2f7">$&</span>'
+      '<span style="color: #cbd5e1">$&</span>'
     )
-    .replace(
-      /\{|\}|\:|\[|\]/g,
-      '<span style="color: #89ddff">$&</span>'
-    );
+    .replace(/\{|\}|\:|\[|\]/g, '<span style="color: #64748b">$&</span>');
 }
 
-// Typing Effect inside Laptop Screen
 function ScreenUI() {
   const [text, setText] = useState('');
   const [viewIndex, setViewIndex] = useState(0);
 
   const codeString = `const developer = {
-  name: "Mahesh",
+  name: "Mahesh Mochi",
   role: "Frontend Developer",
   passion: "React.js & JavaScript",
   education: "B.Sc. IT @ HNGU",
@@ -34,14 +29,14 @@ function ScreenUI() {
 
 // Initialize Mahesh's portfolio...
 system.boot({
-  mode: "creative",
-  theme: "dark-glassmorphism",
+  mode: "production",
+  theme: "slate-dark",
   journey: "learning & building",
   status: "ready"
 });`;
 
   const terminalString = `guest@mahesh-os:~$ whoami
-Mahesh
+Mahesh Mochi
 
 guest@mahesh-os:~$ role
 Frontend Developer
@@ -56,7 +51,6 @@ guest@mahesh-os:~$ status
 Learning. Building. Improving.`;
 
   useEffect(() => {
-    // Switch between Code Editor and Terminal every 8 seconds
     const interval = setInterval(() => {
       setViewIndex((prev) => (prev === 0 ? 1 : 0));
       setText('');
@@ -66,132 +60,89 @@ Learning. Building. Improving.`;
   }, []);
 
   useEffect(() => {
-    const targetString =
-      viewIndex === 0 ? codeString : terminalString;
-
+    const targetString = viewIndex === 0 ? codeString : terminalString;
     let i = 0;
 
-    const typeInterval = setInterval(() => {
-      if (i <= targetString.length) {
-        setText(targetString.substring(0, i));
-        i++;
-      } else {
-        clearInterval(typeInterval);
-      }
-    }, viewIndex === 0 ? 15 : 25);
+    const typeInterval = setInterval(
+      () => {
+        if (i <= targetString.length) {
+          setText(targetString.substring(0, i));
+          i++;
+        } else {
+          clearInterval(typeInterval);
+        }
+      },
+      viewIndex === 0 ? 15 : 25
+    );
 
     return () => clearInterval(typeInterval);
   }, [viewIndex]);
 
   return (
-    <div className="w-full h-full bg-[#0a0a0f] text-[#a9b1d6] p-8 font-mono text-xl md:text-2xl border-4 border-[#1a1a2e] flex flex-col relative select-none">
+    <div className="w-full h-full bg-[#0b0f17] text-[#cbd5e1] p-8 font-mono text-xl md:text-2xl border-4 border-[#1e293b] flex flex-col relative select-none">
+      <div className="absolute top-0 left-0 right-0 h-12 bg-[#131a26] border-b border-[#1e293b] flex items-center px-6 gap-3">
+        <div className="w-3.5 h-3.5 rounded-full bg-slate-600" />
+        <div className="w-3.5 h-3.5 rounded-full bg-slate-600" />
+        <div className="w-3.5 h-3.5 rounded-full bg-slate-600" />
 
-      {/* Window Controls */}
-      <div className="absolute top-0 left-0 right-0 h-12 bg-[#151520] border-b border-[#252535] flex items-center px-6 gap-3">
-
-        <div className="w-4 h-4 rounded-full bg-red-500" />
-        <div className="w-4 h-4 rounded-full bg-yellow-500" />
-        <div className="w-4 h-4 rounded-full bg-green-500" />
-
-        <div className="ml-4 text-base text-[#5a5a7a]">
-          {viewIndex === 0
-            ? 'mahesh.ts - VS Code'
-            : 'mahesh-os - Terminal'}
+        <div className="ml-4 text-base text-[#94a3b8]">
+          {viewIndex === 0 ? 'mahesh.ts - VS Code' : 'mahesh-os - Terminal'}
         </div>
-
       </div>
 
       <div className="mt-12 flex-1 overflow-hidden whitespace-pre-wrap leading-relaxed">
-
         {viewIndex === 0 ? (
           <span
             dangerouslySetInnerHTML={{
-              __html: syntaxHighlight(text)
+              __html: syntaxHighlight(text),
             }}
           />
         ) : (
-          <span className="text-[#a9b1d6]">
-            {text}
-          </span>
+          <span className="text-[#cbd5e1]">{text}</span>
         )}
 
-        <span className="inline-block w-4 h-7 bg-[#9d4edd] animate-pulse align-middle ml-1 translate-y-[2px]" />
-
+        <span className="inline-block w-3 h-7 bg-[#2563eb] align-middle ml-1 translate-y-[2px]" />
       </div>
 
-      {/* Click indicator */}
-      <div className="absolute bottom-6 right-6 bg-[#9d4edd]/20 text-[#e0c3fc] border border-[#9d4edd]/50 px-6 py-3 rounded-full text-base animate-pulse flex items-center gap-2 shadow-[0_0_15px_rgba(157,78,221,0.3)]">
+      <div className="absolute bottom-6 right-6 bg-[#131a26] text-[#e2e8f0] border border-[#334155] px-5 py-2.5 rounded-lg text-base flex items-center gap-2">
         Click to Open Interactive Terminal
       </div>
-
     </div>
   );
 }
 
-// Laptop Model
-function LaptopModel({
-  onClick
-}: {
-  onClick: () => void;
-}) {
+function LaptopModel({ onClick }: { onClick: () => void }) {
   const group = useRef<THREE.Group>(null);
   const screenRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
 
   useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-
     if (group.current) {
-      // Smoothly tilt laptop based on mouse position
-      const targetX =
-        state.pointer.y * 0.2 + 0.05;
+      const targetX = state.pointer.y * 0.1 + 0.08;
+      const targetY = state.pointer.x * 0.18;
 
-      const targetY =
-        state.pointer.x * 0.3;
-
-      group.current.rotation.x =
-        THREE.MathUtils.lerp(
-          group.current.rotation.x,
-          targetX,
-          0.1
-        );
-
-      group.current.rotation.y =
-        THREE.MathUtils.lerp(
-          group.current.rotation.y,
-          targetY,
-          0.1
-        );
-
-      group.current.rotation.z =
-        THREE.MathUtils.lerp(
-          group.current.rotation.z,
-          Math.sin(t / 4) * 0.05,
-          0.1
-        );
-
-      // Floating offset
-      group.current.position.y =
-        THREE.MathUtils.lerp(
-          group.current.position.y,
-          Math.sin(t) * 0.1,
-          0.1
-        );
+      group.current.rotation.x = THREE.MathUtils.lerp(
+        group.current.rotation.x,
+        targetX,
+        0.08
+      );
+      group.current.rotation.y = THREE.MathUtils.lerp(
+        group.current.rotation.y,
+        targetY,
+        0.08
+      );
     }
 
     if (screenRef.current) {
-      const targetEmissive = hovered ? 0.6 : 0.2;
-
+      const targetEmissive = hovered ? 0.35 : 0.15;
       (
         screenRef.current.material as THREE.MeshStandardMaterial
-      ).emissiveIntensity =
-        THREE.MathUtils.lerp(
-          (
-            screenRef.current.material as THREE.MeshStandardMaterial
-          ).emissiveIntensity,
-          targetEmissive,
-          0.1
-        );
+      ).emissiveIntensity = THREE.MathUtils.lerp(
+        (screenRef.current.material as THREE.MeshStandardMaterial)
+          .emissiveIntensity,
+        targetEmissive,
+        0.08
+      );
     }
   });
 
@@ -211,65 +162,36 @@ function LaptopModel({
         setHovered(false);
         document.body.style.cursor = 'auto';
       }}
-      scale={[1.2, 1.2, 1.2]}
-      rotation={[0.1, 0, 0]}
+      scale={[1.18, 1.18, 1.18]}
+      rotation={[0.08, 0, 0]}
     >
-
-      {/* Base */}
       <mesh position={[0, -0.1, 0]}>
         <boxGeometry args={[4.2, 0.15, 3]} />
-        <meshStandardMaterial
-          color="#111"
-          roughness={0.3}
-          metalness={0.8}
-        />
+        <meshStandardMaterial color="#1e293b" roughness={0.35} metalness={0.75} />
       </mesh>
 
-      {/* Keyboard Area */}
       <mesh position={[0, 0.01, 0.2]}>
         <boxGeometry args={[3.8, 0.05, 1.8]} />
-        <meshStandardMaterial
-          color="#050505"
-          roughness={0.9}
-        />
+        <meshStandardMaterial color="#0f172a" roughness={0.85} />
       </mesh>
 
-      {/* Trackpad */}
       <mesh position={[0, 0.01, 1.25]}>
         <boxGeometry args={[1.2, 0.06, 0.8]} />
-        <meshStandardMaterial
-          color="#1a1a1a"
-          roughness={0.5}
-        />
+        <meshStandardMaterial color="#334155" roughness={0.5} />
       </mesh>
 
-      {/* Screen Hinge */}
-      <group
-        position={[0, 0, -1.4]}
-        rotation={[-0.15, 0, 0]}
-      >
-
-        {/* Screen Frame */}
+      <group position={[0, 0, -1.4]} rotation={[-0.14, 0, 0]}>
         <mesh position={[0, 1.45, 0]}>
           <boxGeometry args={[4.2, 2.9, 0.1]} />
-          <meshStandardMaterial
-            color="#111"
-            roughness={0.3}
-            metalness={0.8}
-          />
+          <meshStandardMaterial color="#1e293b" roughness={0.35} metalness={0.75} />
         </mesh>
 
-        {/* Screen Panel */}
-        <mesh
-          ref={screenRef}
-          position={[0, 1.45, 0.06]}
-        >
+        <mesh ref={screenRef} position={[0, 1.45, 0.06]}>
           <planeGeometry args={[4, 2.7]} />
-
           <meshStandardMaterial
             color="#000"
-            emissive="#9d4edd"
-            emissiveIntensity={0.2}
+            emissive="#1e293b"
+            emissiveIntensity={0.15}
             toneMapped={false}
           />
 
@@ -285,192 +207,27 @@ function LaptopModel({
                 width: '900px',
                 height: '600px',
                 borderRadius: '4px',
-                overflow: 'hidden'
+                overflow: 'hidden',
               }}
             >
               <ScreenUI />
             </div>
           </Html>
-
         </mesh>
       </group>
-
     </group>
   );
 }
 
-// Environmental visual effects
-function HologramEffects() {
-  const particlesRef = useRef<THREE.Points>(null);
-  const cubesRef = useRef<THREE.InstancedMesh>(null);
-
-  const particleCount = 150;
-  const cubeCount = 8;
-
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-
-    if (particlesRef.current) {
-      particlesRef.current.rotation.y = t * 0.05;
-      particlesRef.current.position.y =
-        Math.sin(t * 0.5) * 0.2;
-    }
-
-    if (cubesRef.current) {
-      cubesRef.current.rotation.x = t * 0.1;
-      cubesRef.current.rotation.y = t * 0.2;
-    }
-  });
-
-  // Particles
-  const positions = new Float32Array(
-    particleCount * 3
-  );
-
-  for (let i = 0; i < particleCount; i++) {
-    positions[i * 3] =
-      (Math.random() - 0.5) * 10;
-
-    positions[i * 3 + 1] =
-      (Math.random() - 0.5) * 10;
-
-    positions[i * 3 + 2] =
-      (Math.random() - 0.5) * 10;
-  }
-
-  // Cubes
-  useEffect(() => {
-    if (cubesRef.current) {
-      const dummy = new THREE.Object3D();
-
-      for (let i = 0; i < cubeCount; i++) {
-        dummy.position.set(
-          (Math.random() - 0.5) * 6,
-          (Math.random() - 0.5) * 6,
-          (Math.random() - 0.5) * 6
-        );
-
-        dummy.rotation.set(
-          Math.random() * Math.PI,
-          Math.random() * Math.PI,
-          0
-        );
-
-        const scale =
-          0.1 + Math.random() * 0.2;
-
-        dummy.scale.set(
-          scale,
-          scale,
-          scale
-        );
-
-        dummy.updateMatrix();
-
-        cubesRef.current.setMatrixAt(
-          i,
-          dummy.matrix
-        );
-      }
-
-      cubesRef.current.instanceMatrix.needsUpdate = true;
-    }
-  }, []);
-
-  return (
-    <>
-      {/* Particles */}
-      <points
-        ref={particlesRef}
-        frustumCulled={false}
-      >
-        <bufferGeometry>
-          
-          <bufferAttribute
-            attach="attributes-position"
-            count={particleCount}
-            array={positions}
-            itemSize={3}
-          />
-        </bufferGeometry>
-
-        <pointsMaterial
-          size={0.04}
-          color="#b164ff"
-          transparent
-          opacity={0.6}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </points>
-
-      {/* Floating cubes */}
-      <instancedMesh
-        ref={cubesRef}
-        args={[undefined, undefined, cubeCount]}
-        frustumCulled={false}
-      >
-        <boxGeometry args={[1, 1, 1]} />
-
-        <meshBasicMaterial
-          color="#9d4edd"
-          wireframe
-          transparent
-          opacity={0.3}
-        />
-      </instancedMesh>
-
-      {/* Energy rings */}
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -2, 0]}
-      >
-        <torusGeometry
-          args={[3.5, 0.01, 16, 64]}
-        />
-
-        <meshBasicMaterial
-          color="#9d4edd"
-          transparent
-          opacity={0.2}
-        />
-      </mesh>
-
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -2.1, 0]}
-      >
-        <torusGeometry
-          args={[4.5, 0.005, 16, 64]}
-        />
-
-        <meshBasicMaterial
-          color="#e0c3fc"
-          transparent
-          opacity={0.1}
-        />
-      </mesh>
-    </>
-  );
-}
-
 export default function FloatingLaptopContainer({
-  onLaptopClick
+  onLaptopClick,
 }: {
   onLaptopClick: () => void;
 }) {
   return (
     <div className="w-full h-full relative cursor-pointer group">
-
-      <Canvas
-        camera={{
-          position: [0, 0, 7],
-          fov: 45
-        }}
-      >
-
-        <ambientLight intensity={0.6} />
-
+      <Canvas camera={{ position: [0, 0, 7], fov: 45 }}>
+        <ambientLight intensity={0.7} />
         <spotLight
           position={[10, 10, 10]}
           angle={0.2}
@@ -478,38 +235,21 @@ export default function FloatingLaptopContainer({
           intensity={1}
           castShadow
         />
+        <pointLight position={[-10, -10, -10]} intensity={0.35} color="#cbd5e1" />
 
-        <pointLight
-          position={[-10, -10, -10]}
-          intensity={0.5}
-          color="#9d4edd"
-        />
-
-        <Float
-          speed={2}
-          rotationIntensity={0.2}
-          floatIntensity={0.8}
-        >
-          <LaptopModel
-            onClick={onLaptopClick}
-          />
-        </Float>
-
-        <HologramEffects />
+        <LaptopModel onClick={onLaptopClick} />
 
         <ContactShadows
-          position={[0, -2.5, 0]}
-          opacity={0.5}
-          scale={12}
-          blur={2.5}
+          position={[0, -2.3, 0]}
+          opacity={0.35}
+          scale={11}
+          blur={2.4}
           far={4}
-          color="#9d4edd"
+          color="#020617"
         />
 
         <Environment preset="city" />
-
       </Canvas>
-
     </div>
   );
 }

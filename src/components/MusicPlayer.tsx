@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Music2, Play, Pause } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from 'react';
+import { Music2, Play, Pause } from 'lucide-react';
 
 export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -9,12 +8,11 @@ export default function MusicPlayer() {
   const [showLabel, setShowLabel] = useState(false);
   const [autoPlayBlocked, setAutoPlayBlocked] = useState(false);
 
-  // Try to start music when the website opens
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.volume = 0.45;
+    audio.volume = 0.4;
 
     const startMusic = async () => {
       try {
@@ -22,7 +20,6 @@ export default function MusicPlayer() {
         setIsPlaying(true);
         setAutoPlayBlocked(false);
       } catch {
-        // Browser may block autoplay with sound
         setIsPlaying(false);
         setAutoPlayBlocked(true);
       }
@@ -65,91 +62,49 @@ export default function MusicPlayer() {
         onPause={() => setIsPlaying(false)}
       />
 
-      <motion.div
-        className="fixed bottom-5 right-5 z-[100] flex items-center gap-3"
-        initial={{ opacity: 0, y: 24, scale: 0.9 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.5 }}
-      >
-        {/* Music information */}
-        <AnimatePresence>
-          {showLabel && (
-            <motion.div
-              initial={{ opacity: 0, x: 15, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 10, scale: 0.95 }}
-              className="rounded-2xl border border-white/10 bg-[#100d1c]/95 px-4 py-3 shadow-2xl backdrop-blur-xl"
-            >
-              <p className="text-sm font-semibold text-white">
-                Background Music
-              </p>
+      <div className="fixed bottom-5 right-5 z-[100] flex items-center gap-3">
+        {showLabel && (
+          <div className="rounded-xl border border-white/10 bg-[#131a26]/95 [.light_&]:bg-white/95 [.light_&]:border-slate-200 px-4 py-2.5 shadow-lg backdrop-blur-md">
+            <p className="text-xs font-semibold text-white">Background Music</p>
+            <p className="mt-0.5 text-[11px] text-white/60">
+              {isPlaying
+                ? 'Now playing'
+                : autoPlayBlocked
+                  ? 'Click play to start'
+                  : 'Music paused'}
+            </p>
+          </div>
+        )}
 
-              <p className="mt-1 text-xs text-white/50">
-                {isPlaying
-                  ? "♪ Now playing"
-                  : autoPlayBlocked
-                    ? "Click play to start"
-                    : "Music paused"}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Animated vinyl disc */}
-        <motion.button
+        <button
           type="button"
-          onClick={toggleMusic}
+          onClick={() => void toggleMusic()}
           onMouseEnter={() => setShowLabel(true)}
           onMouseLeave={() => setShowLabel(false)}
           onFocus={() => setShowLabel(true)}
           onBlur={() => setShowLabel(false)}
-          aria-label={isPlaying ? "Turn music off" : "Turn music on"}
-          title={isPlaying ? "Turn music off" : "Turn music on"}
-          className="group relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#171126]/90 shadow-[0_0_30px_rgba(157,78,221,0.25)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-purple-400/70 hover:shadow-[0_0_35px_rgba(157,78,221,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
-          whileTap={{ scale: 0.92 }}
+          aria-label={isPlaying ? 'Turn music off' : 'Turn music on'}
+          title={isPlaying ? 'Turn music off' : 'Turn music on'}
+          className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#131a26] [.light_&]:bg-white [.light_&]:border-slate-300 shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
         >
-          {/* Outer glow */}
-          {isPlaying && (
-            <motion.span
-              className="absolute inset-0 rounded-full border border-purple-400/70"
-              animate={{ scale: [1, 1.28], opacity: [0.6, 0] }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                ease: "easeOut",
-              }}
-            />
-          )}
-
-          {/* Record */}
-          <motion.div
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/20"
-            animate={{ rotate: isPlaying ? 360 : 0 }}
-            transition={{
-              duration: 4,
-              repeat: isPlaying ? Infinity : 0,
-              ease: "linear",
-            }}
-            style={{
-              background:
-                "repeating-radial-gradient(circle, #282033 0px, #171126 2px, #30203f 3px, #171126 5px)",
-            }}
+          <div
+            className={`flex h-8 w-8 items-center justify-center rounded-full bg-[#1e293b] [.light_&]:bg-slate-100 text-[#60a5fa] [.light_&]:text-[#2563eb] ${
+              isPlaying ? 'animate-spin' : ''
+            }`}
+            style={{ animationDuration: '5s' }}
           >
-            <div className="flex h-5 w-5 items-center justify-center rounded-full border border-purple-300/50 bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-[0_0_12px_rgba(168,85,247,0.65)]">
-              <Music2 size={11} className="text-white" />
-            </div>
-          </motion.div>
+            <Music2 size={14} />
+          </div>
 
-          {/* Play / pause indicator */}
-          <span className="absolute -bottom-0.5 -right-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#100d1c] bg-purple-500 text-white shadow-lg">
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#0b0f17] [.light_&]:border-white bg-[#2563eb] text-white">
             {isPlaying ? (
-              <Pause size={11} fill="currentColor" />
+              <Pause size={10} fill="currentColor" />
             ) : (
-              <Play size={11} fill="currentColor" />
+              <Play size={10} fill="currentColor" />
             )}
           </span>
-        </motion.button>
-      </motion.div>
+        </button>
+      </div>
     </>
   );
 }

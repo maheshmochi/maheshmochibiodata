@@ -1,146 +1,73 @@
-import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { Mail, Github, Linkedin, MessageCircle } from 'lucide-react';
+import { Mail, Github, Linkedin } from 'lucide-react';
 
 export default function Contact() {
-  const { t } = useTranslation();
-
   return (
     <section
       id="contact"
-      className="py-24 relative px-6 z-10 bg-gradient-to-t from-[#1a0b2e]/50 to-transparent"
+      className="py-24 relative px-6 z-10 border-t border-white/[0.08] bg-[var(--section-alt)]"
     >
       <div
         className="max-w-4xl mx-auto"
         itemScope
         itemType="https://schema.org/Person"
       >
-        <meta itemProp="name" content="Mahesh" />
-        <meta
-          itemProp="email"
-          content="parmarmahesh.b1234@gmail.com"
-        />
+        <meta itemProp="name" content="Mahesh Mochi" />
+        <meta itemProp="email" content="parmarmahesh.b1234@gmail.com" />
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45 }}
+          className="text-center mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-            Let's <span className="text-gradient">Connect</span>
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-5">
+            Let&apos;s <span className="text-gradient">Connect</span>
           </h2>
 
-          <p className="text-white/60 max-w-lg mx-auto text-lg">
-            I'm currently looking for frontend development internship and
-            junior opportunities. If you'd like to discuss a project,
+          <p className="text-white/60 max-w-lg mx-auto text-base md:text-lg leading-relaxed">
+            I&apos;m currently looking for frontend development internship and
+            junior opportunities. If you&apos;d like to discuss a project,
             opportunity, or simply connect, feel free to reach out!
           </p>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row gap-8 justify-center items-center">
-          
-          {/* Email */}
-          <motion.a
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center">
+          <a
             href="mailto:parmarmahesh.b1234@gmail.com"
-            aria-label="Send an email to Mahesh"
+            aria-label="Send an email to Mahesh Mochi"
             itemProp="email"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-3 px-8 py-4 glass-panel rounded-full hover:border-[#9d4edd]/50 transition-colors"
+            className="btn-primary"
           >
-            <Mail
-              className="text-[#9d4edd]"
-              size={24}
-              aria-hidden="true"
-            />
+            <Mail size={18} aria-hidden="true" />
+            <span>Email Me</span>
+          </a>
 
-            <span className="text-white font-medium">
-              Email Me
-            </span>
-          </motion.a>
-
-          {/* LinkedIn */}
-          <motion.a
+          <a
             href="https://linkedin.com/in/maheshmochi"
-            aria-label="Connect with Mahesh on LinkedIn"
+            aria-label="Connect with Mahesh Mochi on LinkedIn"
             itemProp="sameAs"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-3 px-8 py-4 glass-panel rounded-full hover:border-[#0A66C2]/50 transition-colors"
+            className="btn-secondary"
           >
-            <Linkedin
-              className="text-[#0A66C2]"
-              size={24}
-              aria-hidden="true"
-            />
+            <Linkedin className="text-[#60a5fa] [.light_&]:text-[#2563eb]" size={18} aria-hidden="true" />
+            <span>LinkedIn</span>
+          </a>
 
-            <span className="text-white font-medium">
-              LinkedIn
-            </span>
-          </motion.a>
-
-          {/* GitHub */}
-          <motion.a
+          <a
             href="https://github.com/maheshmochi"
-            aria-label="Visit Mahesh GitHub Profile"
+            aria-label="Visit Mahesh Mochi GitHub Profile"
             itemProp="sameAs"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-3 px-8 py-4 glass-panel rounded-full hover:border-white/30 transition-colors"
+            className="btn-secondary"
           >
-            <Github
-              className="text-white"
-              size={24}
-              aria-hidden="true"
-            />
-
-            <span className="text-white font-medium">
-              GitHub
-            </span>
-          </motion.a>
-
+            <Github size={18} aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
         </div>
-
-        <footer className="mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          
-          <p className="text-white/40 text-sm font-mono">
-            © {new Date().getFullYear()} Mahesh. All rights reserved.
-          </p>
-
-          <div className="flex gap-4 text-white/50">
-
-            {/* GitHub */}
-            <a
-              href="https://github.com/maheshmochi"
-              aria-label="Mahesh GitHub Profile"
-              itemProp="sameAs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              <Github size={20} aria-hidden="true" />
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href="https://linkedin.com/in/maheshmochi"
-              aria-label="Mahesh LinkedIn Profile"
-              itemProp="sameAs"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              <Linkedin size={20} aria-hidden="true" />
-            </a>
-
-          </div>
-        </footer>
       </div>
     </section>
   );
