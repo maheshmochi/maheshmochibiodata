@@ -173,16 +173,18 @@ export default function Skills() {
 
   return (
     <section id="skills" className="skills-section">
+      <div className="skills-glow" aria-hidden="true" />
+
       <div className="skills-container">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="skills-heading"
         >
           <div className="skills-eyebrow">
-            <Layers3 size={14} />
+            <Layers3 size={14} aria-hidden="true" />
             <span>TECHNICAL EXPERTISE</span>
           </div>
 
@@ -203,26 +205,33 @@ export default function Skills() {
             return (
               <motion.article
                 key={category.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={{ y: -5 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                transition={{
+                  duration: 0.48,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="skills-category-card"
               >
-                <div className="skills-card-head">
-                  <div className="skills-card-title-wrap">
-                    <div className="skills-card-icon">
-                      <CategoryIcon size={19} aria-hidden="true" />
+                <div className="skills-card-inner">
+                  <div className="skills-card-head">
+                    <div className="skills-card-title-wrap">
+                      <div className="skills-card-icon">
+                        <CategoryIcon size={19} aria-hidden="true" />
+                      </div>
+                      <h3>{category.title}</h3>
                     </div>
-                    <h3>{category.title}</h3>
+
+                    <span className="skills-card-count">
+                      {String(category.skills.length).padStart(2, '0')}
+                    </span>
                   </div>
 
-                  <span className="skills-card-count">
-                    {String(category.skills.length).padStart(2, '0')}
-                  </span>
+                  <p className="skills-card-subtitle">{category.subtitle}</p>
                 </div>
-
-                <p className="skills-card-subtitle">{category.subtitle}</p>
 
                 <div className="skills-items-list">
                   {category.skills.map((skill) => {
@@ -250,7 +259,13 @@ export default function Skills() {
           })}
         </div>
 
-        <div className="skills-stats">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="skills-stats"
+        >
           <div className="skills-stat">
             <strong>04</strong>
             <span>Frontend Technologies</span>
@@ -270,7 +285,7 @@ export default function Skills() {
             <strong>06</strong>
             <span>Tools &amp; Workflow</span>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,6 +1,16 @@
 import { FormEvent, useState } from 'react';
 import { motion } from 'motion/react';
-import { Send, Mail, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Mail,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+  Tag,
+  User,
+} from 'lucide-react';
+import './contactForm.css';
 
 export default function ContactForm() {
   const [isSending, setIsSending] = useState(false);
@@ -37,28 +47,27 @@ export default function ContactForm() {
   };
 
   return (
-    <section
-      id="contact-form"
-      className="relative py-24 px-6 overflow-hidden border-t border-white/[0.08]"
-    >
-      <div className="relative max-w-5xl mx-auto">
+    <section id="contact-form" className="cf-section">
+      <div className="cf-glow" aria-hidden="true" />
+
+      <div className="cf-container">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="text-center mb-12"
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="cf-heading"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full border border-white/10 bg-white/[0.04] text-[#60a5fa] [.light_&]:text-[#2563eb] text-xs font-semibold tracking-wider uppercase">
-            <Mail size={14} />
-            Let&apos;s Connect
+          <div className="cf-eyebrow">
+            <Mail size={14} aria-hidden="true" />
+            <span>Direct Message</span>
           </div>
 
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-            Have a project in mind?
+          <h2 className="cf-title">
+            Have a project <span>in mind?</span>
           </h2>
 
-          <p className="mt-4 text-gray-400 max-w-2xl mx-auto">
+          <p className="cf-subtitle">
             Feel free to send me a message. I&apos;ll get back to you as soon as
             possible.
           </p>
@@ -66,16 +75,17 @@ export default function ContactForm() {
 
         <motion.form
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="glass-panel max-w-3xl mx-auto p-6 md:p-8 rounded-2xl"
+          transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="cf-card"
         >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-300">
-                Your Name
+          <div className="cf-grid-2">
+            <div className="cf-field">
+              <label htmlFor="name" className="cf-label">
+                <User size={14} aria-hidden="true" />
+                <span>Your Name</span>
               </label>
 
               <input
@@ -84,13 +94,14 @@ export default function ContactForm() {
                 type="text"
                 required
                 placeholder="Enter your name"
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
+                className="cf-input"
               />
             </div>
 
-            <div>
-              <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-300">
-                Your Email
+            <div className="cf-field">
+              <label htmlFor="email" className="cf-label">
+                <Mail size={14} aria-hidden="true" />
+                <span>Your Email</span>
               </label>
 
               <input
@@ -99,14 +110,15 @@ export default function ContactForm() {
                 type="email"
                 required
                 placeholder="you@example.com"
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
+                className="cf-input"
               />
             </div>
           </div>
 
-          <div className="mt-5">
-            <label htmlFor="subject" className="block mb-2 text-sm font-medium text-gray-300">
-              Subject
+          <div className="cf-field cf-field-space">
+            <label htmlFor="subject" className="cf-label">
+              <Tag size={14} aria-hidden="true" />
+              <span>Subject</span>
             </label>
 
             <input
@@ -115,13 +127,14 @@ export default function ContactForm() {
               type="text"
               required
               placeholder="What would you like to discuss?"
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
+              className="cf-input"
             />
           </div>
 
-          <div className="mt-5">
-            <label htmlFor="message" className="block mb-2 text-sm font-medium text-gray-300">
-              Message
+          <div className="cf-field cf-field-space">
+            <label htmlFor="message" className="cf-label">
+              <MessageSquare size={14} aria-hidden="true" />
+              <span>Message</span>
             </label>
 
             <textarea
@@ -130,36 +143,39 @@ export default function ContactForm() {
               required
               rows={5}
               placeholder="Write your message..."
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder:text-gray-500 outline-none resize-none transition focus:border-[#2563eb] focus:ring-2 focus:ring-[#2563eb]/20"
+              className="cf-textarea"
             />
           </div>
 
           {status === 'success' && (
-            <div className="mt-5 flex items-center gap-2 text-emerald-500 text-sm">
-              <CheckCircle2 size={18} />
-              Message sent successfully!
+            <div className="cf-alert cf-alert-success" role="status">
+              <CheckCircle2 size={18} aria-hidden="true" />
+              <span>Message sent successfully!</span>
             </div>
           )}
 
           {status === 'error' && (
-            <div className="mt-5 flex items-center gap-2 text-red-400 text-sm">
-              <AlertCircle size={18} />
-              Something went wrong. Please try again.
+            <div className="cf-alert cf-alert-error" role="alert">
+              <AlertCircle size={18} aria-hidden="true" />
+              <span>Something went wrong. Please try again.</span>
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={isSending}
-            className="btn-primary mt-7 w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            {isSending ? 'Sending...' : 'Send Message'}
-            {!isSending && <Send size={16} />}
-          </button>
+          <div className="cf-actions">
+            <button
+              type="submit"
+              disabled={isSending}
+              className="btn-primary disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <span>{isSending ? 'Sending...' : 'Send Message'}</span>
+              {!isSending && <Send size={16} aria-hidden="true" />}
+            </button>
 
-          <p className="mt-4 text-xs text-gray-500">
-            Your message will be securely delivered through Formspree.
-          </p>
+            <p className="cf-note">
+              <ShieldCheck size={15} aria-hidden="true" />
+              <span>Your message will be securely delivered through Formspree.</span>
+            </p>
+          </div>
         </motion.form>
       </div>
     </section>

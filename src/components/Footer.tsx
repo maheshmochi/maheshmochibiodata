@@ -1,44 +1,81 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  Github,
-  Linkedin,
-  Instagram,
-  Youtube,
   ArrowUp,
-  Code2,
-  Heart,
+  Check,
+  Clock,
+  Copy,
+  Github,
+  Instagram,
+  Linkedin,
+  Moon,
+  Sun,
 } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 import { scrollToSection } from '../utils/scrollToSection';
 import './footer.css';
-
-const socialLinks = [
-  { name: 'GitHub', href: 'https://github.com/maheshmochi', icon: Github },
-  { name: 'LinkedIn', href: 'https://linkedin.com/in/maheshmochi', icon: Linkedin },
-  { name: 'Instagram', href: 'https://instagram.com/maheshmochi18', icon: Instagram },
-  { name: 'YouTube', href: 'https://www.youtube.com/@Maheshcodes18', icon: Youtube },
-];
 
 const quickLinks = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about' },
   { name: 'Skills', href: '#skills' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
   { name: 'Contact', href: '#contact' },
 ];
 
+const socialLinks = [
+  { name: 'GitHub', href: 'https://github.com/maheshmochi', icon: Github },
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/maheshmochi', icon: Linkedin },
+  { name: 'Instagram', href: 'https://instagram.com/maheshmochi18', icon: Instagram },
+];
+
+const EMAIL_ADDRESS = 'parmarmahesh.b1234@gmail.com';
+
+function getIndiaTime() {
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  }).format(new Date());
+}
+
 export default function Footer() {
+  const { theme, toggleTheme } = useTheme();
+  const [copied, setCopied] = useState(false);
+  const [localTime, setLocalTime] = useState(getIndiaTime);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLocalTime(getIndiaTime());
+    }, 30000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL_ADDRESS}`;
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <footer className="footer">
+      <div className="footer-glow" aria-hidden="true" />
+
       <div className="footer-container">
         <div className="footer-main">
-          {/* Brand */}
+          {/* Brand & Live Status */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
@@ -55,26 +92,32 @@ export default function Footer() {
               <span className="footer-logo-box">M</span>
 
               <span className="footer-logo-text">
-                <strong>MAHESH</strong>
-                <small>DEVELOPER</small>
+                <strong>MAHESH MOCHI</strong>
+                <small>FRONTEND DEVELOPER</small>
               </span>
             </a>
 
             <p className="footer-description">
-              Mahesh Mochi — B.Sc. IT student at HNGU passionate about Frontend
-              Development, React.js, JavaScript and building responsive web
-              experiences.
+              Frontend Developer passionate about building modern, responsive,
+              and user-friendly web experiences.
             </p>
 
-            <div className="footer-code-line">
-              <Code2 size={15} />
-              <span>Building. Learning. Improving.</span>
+            <div className="footer-status-row">
+              <span className="footer-status-pill">
+                <span className="footer-status-dot" aria-hidden="true" />
+                <span>Available for Work</span>
+              </span>
+
+              <span className="footer-time-pill" title="Local Time in Gujarat, India">
+                <Clock size={12} aria-hidden="true" />
+                <span>IST · {localTime}</span>
+              </span>
             </div>
           </motion.div>
 
-          {/* Quick Links */}
+          {/* Quick Navigation */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.06 }}
@@ -82,7 +125,7 @@ export default function Footer() {
           >
             <h3>Quick Links</h3>
 
-            <div className="footer-links">
+            <nav aria-label="Footer navigation" className="footer-links">
               {quickLinks.map((link) => (
                 <a
                   key={link.name}
@@ -93,24 +136,26 @@ export default function Footer() {
                   }}
                 >
                   <span>{link.name}</span>
-                  <span className="footer-link-arrow">→</span>
+                  <span className="footer-link-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </a>
               ))}
-            </div>
+            </nav>
           </motion.div>
 
-          {/* Connect */}
+          {/* Social Links & Quick Utilities */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.12 }}
             className="footer-column"
           >
-            <h3>Connect</h3>
+            <h3>Socials</h3>
 
             <p className="footer-connect-text">
-              Let&apos;s connect and build something meaningful together.
+              Follow my work and connect across platforms.
             </p>
 
             <div className="footer-socials">
@@ -126,39 +171,61 @@ export default function Footer() {
                     aria-label={social.name}
                     className="icon-btn"
                   >
-                    <Icon size={17} />
+                    <Icon size={17} aria-hidden="true" />
                   </a>
                 );
               })}
+
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                className="icon-btn"
+              >
+                {theme === 'dark' ? (
+                  <Sun size={17} aria-hidden="true" />
+                ) : (
+                  <Moon size={17} aria-hidden="true" />
+                )}
+              </button>
             </div>
 
-            <a
-              href="mailto:parmarmahesh.b1234@gmail.com"
-              className="footer-email"
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="footer-copy-btn"
+              aria-label="Copy email address"
             >
-              parmarmahesh.b1234@gmail.com
-            </a>
+              {copied ? (
+                <Check size={14} className="text-emerald-400 [.light_&]:text-emerald-600" aria-hidden="true" />
+              ) : (
+                <Copy size={14} aria-hidden="true" />
+              )}
+              <span>{copied ? 'Email copied!' : EMAIL_ADDRESS}</span>
+            </button>
           </motion.div>
         </div>
 
         <div className="footer-divider" />
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Mahesh Mochi. All rights reserved.</p>
+          <p className="footer-copyright">
+            © 2026 Mahesh Mochi. All rights reserved.
+          </p>
 
-          <p className="footer-made">
-            Made with
-            <Heart size={14} />
-            &amp; code
+          <p className="footer-stack">
+            Built with <span>React</span> · <span>TypeScript</span> · <span>Vite</span>
           </p>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="icon-btn footer-top-btn"
+            className="footer-top-pill"
             aria-label="Back to top"
           >
-            <ArrowUp size={17} />
+            <span>Top</span>
+            <ArrowUp size={15} aria-hidden="true" />
           </button>
         </div>
       </div>

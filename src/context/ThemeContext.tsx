@@ -1,4 +1,4 @@
-import React, {
+import {
   createContext,
   useContext,
   useEffect,
@@ -20,27 +20,17 @@ interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme');
-
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      return savedTheme;
-    }
-
-    return window.matchMedia('(prefers-color-scheme: light)').matches
-      ? 'light'
-      : 'dark';
-  });
+  const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
     const root = document.documentElement;
 
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
-
     root.style.colorScheme = theme;
 
-    localStorage.setItem('portfolio-theme', theme);
+    // Ensure every page load / refresh starts in Light Mode by default
+    localStorage.removeItem('portfolio-theme');
   }, [theme]);
 
   const toggleTheme = () => {

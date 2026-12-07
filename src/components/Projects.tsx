@@ -25,27 +25,9 @@ export default function Projects() {
       imageAlt: 'Screenshot of Mahesh Mochi React.js Portfolio Website',
     },
     {
-      title: 'Curtain & Craft',
-      category: 'E-Commerce Project',
-      number: '02',
-      desc: 'A modern e-commerce experience focused on product discovery, elegant product presentation, responsive layouts, and intuitive shopping interactions. Built around reusable UI components and a user-friendly storefront.',
-      tech: [
-        'React.js',
-        'JavaScript',
-        'HTML5',
-        'CSS3',
-        'Responsive Design',
-      ],
-      github: 'https://github.com/maheshmochi',
-      live: null,
-      status: 'In Development',
-      image: '/projects/curtain-craft.jpg',
-      imageAlt: 'Storefront preview of Curtain & Craft e-commerce project',
-    },
-    {
       title: 'Hemani Beauty Parlour',
       category: 'Beauty & Salon Website',
-      number: '03',
+      number: '02',
       desc: 'A beauty parlour website featuring salon aesthetics, bridal makeup showcases, beauty services, curated packages, image galleries, and an appointment booking experience with WhatsApp integration.',
       tech: [
         'HTML5',
@@ -59,24 +41,6 @@ export default function Projects() {
       status: 'Live',
       image: '/projects/hemani-beauty.png',
       imageAlt: 'Screenshot of Hemani Beauty Parlour website',
-    },
-    {
-      title: 'Kaprupura Online Travels',
-      category: 'Travel & Tourism Website',
-      number: '04',
-      desc: 'A modern and responsive travel website featuring destination exploration, tour packages, bus and car rental services, an interactive itinerary planner, and a booking inquiry form integrated with Formspree.',
-      tech: [
-        'HTML5',
-        'CSS3',
-        'JavaScript',
-        'Formspree',
-        'Responsive Design',
-      ],
-      github: 'https://github.com/maheshmochi/kaprupura-online-travels',
-      live: 'https://kaprupura-online-travels.vercel.app/',
-      status: 'Live',
-      image: '/projects/kaprupura-travels.png',
-      imageAlt: 'Screenshot of Kaprupura Online Travels website',
     },
   ];
 

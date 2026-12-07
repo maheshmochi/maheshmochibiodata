@@ -1,10 +1,10 @@
 import { motion } from 'motion/react';
 import {
-  GraduationCap,
-  Code2,
-  Layers3,
-  BrainCircuit,
   ArrowUpRight,
+  BrainCircuit,
+  Code2,
+  GraduationCap,
+  Layers3,
   Sparkles,
 } from 'lucide-react';
 import { scrollToSection } from '../utils/scrollToSection';
@@ -21,6 +21,7 @@ const journey = [
     icon: GraduationCap,
     tags: ['B.Sc. IT', 'HNGU', 'Graduating 2027'],
     status: 'Currently Studying',
+    statusVariant: 'active',
   },
   {
     number: '02',
@@ -32,6 +33,7 @@ const journey = [
     icon: Code2,
     tags: ['PHP', 'OOP', 'Programming Logic'],
     status: 'Ongoing',
+    statusVariant: 'ongoing',
   },
   {
     number: '03',
@@ -43,6 +45,7 @@ const journey = [
     icon: Layers3,
     tags: ['HTML5', 'CSS3', 'JavaScript', 'React.js'],
     status: 'Ongoing',
+    statusVariant: 'ongoing',
   },
   {
     number: '04',
@@ -54,22 +57,25 @@ const journey = [
     icon: BrainCircuit,
     tags: ['MySQL', 'MongoDB Basics', 'DSA'],
     status: 'In Progress',
+    statusVariant: 'progress',
   },
 ];
 
 export default function Journey() {
   return (
     <section className="journey-section" id="journey">
+      <div className="journey-glow" aria-hidden="true" />
+
       <div className="journey-container">
         <motion.div
           className="journey-heading"
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="journey-eyebrow">
-            <Sparkles size={14} />
+            <Sparkles size={14} aria-hidden="true" />
             THE PATH SO FAR
           </span>
 
@@ -84,7 +90,15 @@ export default function Journey() {
         </motion.div>
 
         <div className="journey-timeline">
-          <div className="journey-line" />
+          <motion.div
+            className="journey-line"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: 'top' }}
+            aria-hidden="true"
+          />
 
           {journey.map((item, index) => {
             const ItemIcon = item.icon;
@@ -93,46 +107,60 @@ export default function Journey() {
               <motion.article
                 className="journey-item"
                 key={item.number}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: index * 0.06 }}
+                transition={{
+                  duration: 0.48,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
-                <div className="journey-marker">
+                <div className="journey-marker" aria-hidden="true">
                   <span>{item.number}</span>
                 </div>
 
-                <div className="journey-card">
-                  <div className="journey-card-top">
-                    <span className="journey-date">{item.date}</span>
-                    <span className="journey-status">
-                      <span />
-                      {item.status}
-                    </span>
-                  </div>
+                <div className="journey-connector" aria-hidden="true" />
 
-                  <div className="journey-card-main">
-                    <div className="journey-icon">
-                      <ItemIcon size={21} strokeWidth={1.75} />
+                <motion.div
+                  className="journey-card"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="journey-card-inner">
+                    <div className="journey-card-top">
+                      <span className="journey-date">{item.date}</span>
+                      <span
+                        className={`journey-status is-${item.statusVariant}`}
+                      >
+                        <span className="journey-status-dot" />
+                        {item.status}
+                      </span>
                     </div>
 
-                    <div className="journey-content">
-                      <h3>{item.title}</h3>
-                      <h4>{item.subtitle}</h4>
-                      <p>{item.description}</p>
+                    <div className="journey-card-main">
+                      <div className="journey-icon">
+                        <ItemIcon
+                          size={21}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </div>
 
-                      <div className="journey-tags">
-                        {item.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
+                      <div className="journey-content">
+                        <h3>{item.title}</h3>
+                        <h4>{item.subtitle}</h4>
+                        <p>{item.description}</p>
+
+                        <div className="journey-tags">
+                          {item.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                          ))}
+                        </div>
                       </div>
                     </div>
-
-                    <span className="journey-arrow">
-                      <ArrowUpRight size={18} />
-                    </span>
                   </div>
-                </div>
+                </motion.div>
               </motion.article>
             );
           })}
@@ -140,10 +168,10 @@ export default function Journey() {
 
         <motion.div
           className="journey-bottom"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
           <div>
             <span>THE JOURNEY CONTINUES</span>
@@ -163,7 +191,7 @@ export default function Journey() {
             className="btn-primary whitespace-nowrap"
           >
             Let&apos;s Connect
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </motion.div>
       </div>

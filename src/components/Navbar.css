@@ -15,15 +15,15 @@
 }
 
 .dark {
-  --nav-accent: #2563eb;
-  --nav-accent-text: #60a5fa;
-  --nav-bg: rgba(11, 15, 23, 0.88);
-  --nav-text: #f8fafc;
-  --nav-muted: #94a3b8;
-  --nav-border: rgba(255, 255, 255, 0.09);
-  --nav-glass: #131a26;
-  --nav-dropdown: #131a26;
-  --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --nav-accent: #1a73e8;
+  --nav-accent-text: #8ab4f8;
+  --nav-bg: rgba(19, 19, 20, 0.88);
+  --nav-text: #e8eaed;
+  --nav-muted: #9aa0a6;
+  --nav-border: rgba(232, 234, 237, 0.1);
+  --nav-glass: #1e1f23;
+  --nav-dropdown: #1e1f23;
+  --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
 }
 
 .navbar {

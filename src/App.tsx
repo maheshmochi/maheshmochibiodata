@@ -2,7 +2,7 @@ import { Suspense, useEffect } from 'react';
 import { MotionConfig } from 'motion/react';
 
 import Navbar from './components/Navbar';
-import MusicPlayer from './components/MusicPlayer';
+import CommandPalette from './components/CommandPalette';
 
 import Hero from './components/Hero';
 import About from './components/About';
@@ -34,14 +34,14 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
-        <div className="relative min-h-screen bg-[#0b0f17] text-white transition-colors duration-300">
+        <div className="relative min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
           <Suspense fallback={null}>
             <Scene3D />
           </Suspense>
 
           <Navbar />
 
-          <MusicPlayer />
+          <CommandPalette />
 
           <main className="relative">
             <Hero />

@@ -1,22 +1,49 @@
 /* =========================================
-   SKILLS SECTION - CATEGORIZED CARDS & TECH ICONS
-========================================= */
+   SKILLS SECTION - MODERN GLASS UI
+   ========================================= */
 
 .skills-section {
+  position: relative;
+  overflow: hidden;
   background: var(--background);
   color: var(--foreground);
   padding: 96px 24px;
   border-top: 1px solid var(--border);
 }
 
+.skills-glow {
+  position: absolute;
+  top: 80px;
+  right: -140px;
+  width: 540px;
+  height: 540px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.1) 0%,
+    rgba(37, 99, 235, 0) 68%
+  );
+  pointer-events: none;
+}
+
+html.light .skills-glow {
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.065) 0%,
+    rgba(37, 99, 235, 0) 68%
+  );
+}
+
 .skills-container {
+  position: relative;
+  z-index: 1;
   max-width: 1152px;
   margin: 0 auto;
 }
 
 .skills-heading {
   max-width: 640px;
-  margin: 0 auto 48px;
+  margin: 0 auto 52px;
   text-align: center;
 }
 
@@ -27,13 +54,14 @@
   margin-bottom: 16px;
   padding: 6px 14px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 9999px;
   background: var(--surface);
   color: var(--primary-light);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
+  box-shadow: var(--shadow-sm);
 }
 
 .skills-title {
@@ -47,14 +75,24 @@
 }
 
 .skills-title span {
-  color: var(--primary-light);
+  background: linear-gradient(135deg, #8ab4f8 0%, #78d9ec 55%, #81c995 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .skills-title span {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .skills-description {
   max-width: 560px;
   margin: 14px auto 0;
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.75;
 }
 
@@ -67,18 +105,66 @@
 }
 
 .skills-category-card {
+  position: relative;
+  overflow: hidden;
   grid-column: span 2;
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: 26px;
   border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: 18px;
+  background: rgba(30, 31, 35, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-md);
   transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.light .skills-category-card {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.skills-category-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at 15% 0%,
+    rgba(59, 130, 246, 0.14),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+html.light .skills-category-card::before {
+  background: radial-gradient(
+    300px circle at 15% 0%,
+    rgba(37, 99, 235, 0.08),
+    transparent 70%
+  );
+}
+
+.skills-category-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #3b82f6, #38bdf8, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  pointer-events: none;
 }
 
 /* Second row has 2 cards -> each spans 3 columns for balanced alignment on desktop */
@@ -88,9 +174,33 @@
 }
 
 .skills-category-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-lg);
+  border-color: rgba(96, 165, 250, 0.45);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 28px -10px rgba(37, 99, 235, 0.28);
+}
+
+html.light .skills-category-card:hover {
+  border-color: rgba(37, 99, 235, 0.32);
+  background: #ffffff;
+  box-shadow:
+    var(--shadow-lg),
+    0 12px 28px -12px rgba(37, 99, 235, 0.16);
+}
+
+.skills-category-card:hover::before {
+  opacity: 1;
+}
+
+.skills-category-card:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.skills-card-inner,
+.skills-items-list {
+  position: relative;
+  z-index: 1;
 }
 
 .skills-card-head {
@@ -111,19 +221,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--surface-secondary);
+  background: var(--primary-soft);
   color: var(--primary-light);
-  transition: transform 0.22s ease, border-color 0.22s ease;
-}
-
-.skills-category-card:hover .skills-card-icon {
-  transform: scale(1.05);
-  border-color: var(--border-hover);
 }
 
 .skills-card-title-wrap h3 {
@@ -132,24 +236,44 @@
   font-size: 18px;
   font-weight: 700;
   color: var(--text-primary);
+  transition: color 0.25s ease;
+}
+
+.skills-category-card:hover .skills-card-title-wrap h3 {
+  color: var(--primary-light);
 }
 
 .skills-card-count {
-  padding: 4px 9px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 9999px;
   border: 1px solid var(--border);
   background: var(--surface-secondary);
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.skills-category-card:hover .skills-card-count {
+  color: var(--primary-light);
+  border-color: rgba(96, 165, 250, 0.35);
+  background: var(--primary-soft);
 }
 
 .skills-card-subtitle {
   margin: 0 0 18px;
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.65;
+  transition: color 0.25s ease;
+}
+
+.skills-category-card:hover .skills-card-subtitle {
+  color: var(--text-secondary);
 }
 
 /* Technology Items */
@@ -176,20 +300,20 @@
   font-weight: 500;
   cursor: pointer;
   transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .skills-tech-pill:hover,
 .skills-tech-pill-active {
   transform: translateY(-2px);
-  border-color: var(--primary);
+  border-color: rgba(96, 165, 250, 0.55);
   background: var(--primary-soft);
   color: var(--primary-light);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.4);
 }
 
 .skills-tech-icon {
@@ -199,11 +323,6 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
-}
-
-.skills-tech-pill:hover .skills-tech-icon {
-  transform: scale(1.1);
 }
 
 /* Summary Stats Bar */
@@ -215,9 +334,9 @@
   margin-top: 40px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 18px;
   background: var(--border);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .skills-stat {
@@ -225,23 +344,45 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 104px;
-  padding: 18px;
-  background: var(--surface);
+  min-height: 108px;
+  padding: 20px;
+  background: rgba(30, 31, 35, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   text-align: center;
+  transition: background-color 0.25s ease;
+}
+
+html.light .skills-stat {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.skills-stat:hover {
+  background: var(--surface-secondary);
 }
 
 .skills-stat strong {
-  color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
+  background: linear-gradient(135deg, #e8eaed 0%, #8ab4f8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.light .skills-stat strong {
+  background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .skills-stat span {
   margin-top: 4px;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 /* Tablet */

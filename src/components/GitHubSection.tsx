@@ -1,13 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  Activity,
+  ArrowUpRight,
+  BookOpen,
+  GitFork,
   Github,
   Star,
-  GitFork,
   Users,
-  BookOpen,
-  Activity,
 } from 'lucide-react';
+import './github.css';
 
 interface GitHubUser {
   public_repos: number;
@@ -29,13 +31,34 @@ interface Repository {
   updated_at: string;
 }
 
+interface LanguageStat {
+  name: string;
+  count: number;
+  percent: number;
+  color: string;
+}
+
+const LANGUAGE_COLORS: Record<string, string> = {
+  TypeScript: '#3178c6',
+  JavaScript: '#f7df1e',
+  HTML: '#e34f26',
+  CSS: '#38bdf8',
+  PHP: '#777bb4',
+  Java: '#ea580c',
+  Python: '#3572a5',
+  C: '#2563eb',
+  'C++': '#00599c',
+};
+
+function getLanguageColor(language: string): string {
+  return LANGUAGE_COLORS[language] || '#3b82f6';
+}
+
 export default function GitHubSection() {
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<Repository[]>([]);
   const [loading, setLoading] = useState(true);
-  const [languages, setLanguages] = useState<
-    { name: string; count: number; percent: number }[]
-  >([]);
+  const [languages, setLanguages] = useState<LanguageStat[]>([]);
 
   useEffect(() => {
     const fetchGitHubData = async () => {
@@ -95,6 +118,7 @@ export default function GitHubSection() {
                   name,
                   count,
                   percent: Math.round((count / total) * 100),
+                  color: getLanguageColor(name),
                 }))
                 .sort((a, b) => b.count - a.count)
                 .slice(0, 5)
@@ -110,224 +134,289 @@ export default function GitHubSection() {
   }, []);
 
   return (
-    <section
-      id="github"
-      className="py-24 relative px-6 z-10 border-t border-white/[0.08]"
-    >
-      <div className="max-w-6xl mx-auto">
+    <section id="github" className="gh-section">
+      <div className="gh-glow" aria-hidden="true" />
+
+      <div className="gh-container">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="text-center mb-14"
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="gh-heading"
         >
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-white flex items-center justify-center gap-3.5">
-            <Github size={36} className="text-[#60a5fa] [.light_&]:text-[#2563eb]" />
-            GitHub <span className="text-gradient">Activity</span>
+          <span className="gh-eyebrow">
+            <Github size={14} aria-hidden="true" />
+            <span>Open Source &amp; Code</span>
+          </span>
+
+          <h2 className="gh-title">
+            GitHub <span>Activity</span>
           </h2>
+
+          <p className="gh-subtitle">
+            Live statistics, primary languages, and recent repository updates
+            from my GitHub profile.
+          </p>
         </motion.div>
 
         {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="w-10 h-10 rounded-full border-2 border-white/15 border-t-[#2563eb] animate-spin" />
+          <div className="gh-grid" aria-label="Loading GitHub activity">
+            <div className="gh-skeleton" />
+            <div className="gh-skeleton" />
+            <div className="gh-skeleton gh-card-repos" />
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
+          <div className="gh-grid">
+            {/* Profile & Stats Card */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="glass-panel p-8 rounded-2xl flex flex-col items-center justify-center hover:-translate-y-1 hover:border-white/20"
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="gh-card"
             >
-              {user && (
-                <>
-                  <a
-                    href={user.html_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="block relative group"
-                  >
-                    <img
-                      src={user.avatar_url}
-                      alt={`${user.login} GitHub profile`}
-                      className="w-24 h-24 rounded-full border-2 border-white/15 mb-4 object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </a>
+              <div className="gh-card-inner">
+                <div className="gh-card-head">
+                  <h3>Developer Profile</h3>
+                  <span className="gh-card-badge">LIVE</span>
+                </div>
 
-                  <h3 className="text-xl font-bold text-white mb-1">
-                    @{user.login}
-                  </h3>
+                {user && (
+                  <div className="gh-profile-body">
+                    <a
+                      href={user.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gh-avatar-wrap"
+                      aria-label={`Visit ${user.login} GitHub profile`}
+                    >
+                      <img
+                        src={user.avatar_url}
+                        alt={`${user.login} GitHub profile`}
+                        className="gh-avatar"
+                      />
+                      <span className="gh-avatar-dot" aria-hidden="true" />
+                    </a>
 
-                  <p className="text-white/55 mb-8 text-sm">
-                    GitHub Profile Stats
-                  </p>
+                    <h4 className="gh-handle">@{user.login}</h4>
+                    <p className="gh-profile-sub">GitHub Profile Stats</p>
 
-                  <div className="grid grid-cols-3 gap-6 w-full text-center">
-                    <div>
-                      <div className="flex items-center justify-center mb-2 text-[#60a5fa] [.light_&]:text-[#2563eb]">
-                        <BookOpen size={18} />
-                      </div>
-                      <div className="text-2xl font-mono font-bold text-white">
-                        {user.public_repos}
-                      </div>
-                      <div className="text-[11px] text-white/50 uppercase tracking-wider mt-1">
-                        Repos
-                      </div>
-                    </div>
+                    <a
+                      href={user.html_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gh-profile-link"
+                    >
+                      <span>Open GitHub</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
 
-                    <div>
-                      <div className="flex items-center justify-center mb-2 text-[#60a5fa] [.light_&]:text-[#2563eb]">
-                        <Users size={18} />
+                    <div className="gh-stats-grid">
+                      <div className="gh-stat-tile">
+                        <div className="gh-stat-icon">
+                          <BookOpen size={16} aria-hidden="true" />
+                        </div>
+                        <div className="gh-stat-value">{user.public_repos}</div>
+                        <div className="gh-stat-label">Repos</div>
                       </div>
-                      <div className="text-2xl font-mono font-bold text-white">
-                        {user.followers}
-                      </div>
-                      <div className="text-[11px] text-white/50 uppercase tracking-wider mt-1">
-                        Followers
-                      </div>
-                    </div>
 
-                    <div>
-                      <div className="flex items-center justify-center mb-2 text-[#60a5fa] [.light_&]:text-[#2563eb]">
-                        <Activity size={18} />
+                      <div className="gh-stat-tile">
+                        <div className="gh-stat-icon">
+                          <Users size={16} aria-hidden="true" />
+                        </div>
+                        <div className="gh-stat-value">{user.followers}</div>
+                        <div className="gh-stat-label">Followers</div>
                       </div>
-                      <div className="text-2xl font-mono font-bold text-white">
-                        {user.following}
-                      </div>
-                      <div className="text-[11px] text-white/50 uppercase tracking-wider mt-1">
-                        Following
+
+                      <div className="gh-stat-tile">
+                        <div className="gh-stat-icon">
+                          <Activity size={16} aria-hidden="true" />
+                        </div>
+                        <div className="gh-stat-value">{user.following}</div>
+                        <div className="gh-stat-label">Following</div>
                       </div>
                     </div>
                   </div>
-                </>
-              )}
-            </motion.div>
+                )}
+              </div>
+            </motion.article>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
+            {/* Top Languages Card */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.06 }}
-              className="glass-panel p-8 rounded-2xl hover:-translate-y-1 hover:border-white/20"
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: 0.07,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="gh-card"
             >
-              <h3 className="text-lg font-bold text-white mb-6 border-b border-white/10 pb-4">
-                Top Languages
-              </h3>
+              <div className="gh-card-inner">
+                <div className="gh-card-head">
+                  <h3>Top Languages</h3>
+                  <span className="gh-card-badge">
+                    {String(languages.length).padStart(2, '0')}
+                  </span>
+                </div>
 
-              {languages.length > 0 ? (
-                <div className="space-y-5">
-                  {languages.map((lang, idx) => (
-                    <div key={lang.name}>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-white/90 text-sm font-medium">
-                          {lang.name}
-                        </span>
-                        <span className="text-white/55 font-mono text-xs">
-                          {lang.percent}%
-                        </span>
-                      </div>
-
-                      <div className="w-full bg-white/[0.08] h-2 rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${lang.percent}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.65, delay: 0.1 + idx * 0.06 }}
-                          className="h-full rounded-full bg-[#2563eb]"
+                {languages.length > 0 ? (
+                  <>
+                    <div className="gh-lang-stacked" aria-hidden="true">
+                      {languages.map((lang) => (
+                        <div
+                          key={lang.name}
+                          style={{
+                            width: `${lang.percent}%`,
+                            backgroundColor: lang.color,
+                          }}
                         />
-                      </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="h-full min-h-[200px] flex items-center justify-center text-center">
-                  <p className="text-white/45 text-sm">
-                    Language statistics will appear when your repositories are
-                    available.
-                  </p>
-                </div>
-              )}
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.12 }}
-              className="glass-panel p-8 rounded-2xl flex flex-col hover:-translate-y-1 hover:border-white/20"
-            >
-              <h3 className="text-lg font-bold text-white mb-6 border-b border-white/10 pb-4">
-                Recent Activity
-              </h3>
+                    <div className="gh-lang-list">
+                      {languages.map((lang, idx) => (
+                        <div key={lang.name}>
+                          <div className="gh-lang-row">
+                            <span className="gh-lang-name">
+                              <span
+                                className="gh-lang-dot"
+                                style={{ backgroundColor: lang.color }}
+                                aria-hidden="true"
+                              />
+                              {lang.name}
+                            </span>
 
-              {repos.length > 0 ? (
-                <div className="space-y-3 flex-1 overflow-y-auto pr-2 custom-scrollbar">
-                  {repos.map((repo) => (
-                    <a
-                      key={repo.id}
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-white/20 transition-all group"
-                    >
-                      <div className="flex justify-between items-start mb-1.5">
-                        <h4 className="text-[#60a5fa] [.light_&]:text-[#2563eb] text-sm font-semibold group-hover:underline truncate pr-4">
-                          {repo.name}
-                        </h4>
-
-                        <span className="text-xs text-white/45 font-mono whitespace-nowrap">
-                          {new Date(repo.updated_at).toLocaleDateString()}
-                        </span>
-                      </div>
-
-                      {repo.description && (
-                        <p className="text-xs text-white/60 line-clamp-2 mb-3">
-                          {repo.description}
-                        </p>
-                      )}
-
-                      <div className="flex items-center gap-4 mt-auto">
-                        {repo.language && (
-                          <div className="flex items-center gap-1.5 text-xs text-white/55">
-                            <div className="w-2 h-2 rounded-full bg-[#2563eb]" />
-                            {repo.language}
+                            <span className="gh-lang-meta">
+                              {lang.percent}%
+                            </span>
                           </div>
+
+                          <div className="gh-lang-track">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              whileInView={{ width: `${lang.percent}%` }}
+                              viewport={{ once: true }}
+                              transition={{
+                                duration: 0.65,
+                                delay: 0.1 + idx * 0.06,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                              className="gh-lang-fill"
+                              style={{ backgroundColor: lang.color }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="gh-empty">
+                    <p>
+                      Language statistics will appear when your repositories are
+                      available.
+                    </p>
+                  </div>
+                )}
+              </div>
+            </motion.article>
+
+            {/* Recent Repositories Card */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="gh-card gh-card-repos"
+            >
+              <div className="gh-card-inner">
+                <div className="gh-card-head">
+                  <h3>Recent Activity</h3>
+                  <span className="gh-card-badge">
+                    {String(repos.length).padStart(2, '0')} REPOS
+                  </span>
+                </div>
+
+                {repos.length > 0 ? (
+                  <div className="gh-repos-list">
+                    {repos.map((repo) => (
+                      <a
+                        key={repo.id}
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="gh-repo-item"
+                      >
+                        <div className="gh-repo-top">
+                          <span className="gh-repo-name">
+                            <span>{repo.name}</span>
+                            <ArrowUpRight size={13} aria-hidden="true" />
+                          </span>
+
+                          <span className="gh-repo-date">
+                            {new Date(repo.updated_at).toLocaleDateString()}
+                          </span>
+                        </div>
+
+                        {repo.description && (
+                          <p className="gh-repo-desc">{repo.description}</p>
                         )}
 
-                        <div className="flex items-center gap-1 text-xs text-white/55">
-                          <Star size={12} />
-                          {repo.stargazers_count}
-                        </div>
+                        <div className="gh-repo-meta">
+                          {repo.language && (
+                            <span className="gh-repo-meta-item">
+                              <span
+                                className="gh-lang-dot"
+                                style={{
+                                  backgroundColor: getLanguageColor(
+                                    repo.language
+                                  ),
+                                }}
+                                aria-hidden="true"
+                              />
+                              {repo.language}
+                            </span>
+                          )}
 
-                        <div className="flex items-center gap-1 text-xs text-white/55">
-                          <GitFork size={12} />
-                          {repo.forks_count}
+                          <span className="gh-repo-meta-item">
+                            <Star size={12} aria-hidden="true" />
+                            {repo.stargazers_count}
+                          </span>
+
+                          <span className="gh-repo-meta-item">
+                            <GitFork size={12} aria-hidden="true" />
+                            {repo.forks_count}
+                          </span>
                         </div>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex-1 flex items-center justify-center text-center">
-                  <div>
-                    <Github size={32} className="mx-auto mb-3 text-white/25" />
-                    <p className="text-white/45 text-sm">
-                      No public repositories found yet.
-                    </p>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="gh-empty">
+                    <Github size={30} aria-hidden="true" />
+                    <p>No public repositories found yet.</p>
                     <a
                       href="https://github.com/maheshmochi"
                       target="_blank"
-                      rel="noreferrer"
-                      className="inline-block mt-4 text-[#60a5fa] [.light_&]:text-[#2563eb] hover:underline text-sm"
+                      rel="noopener noreferrer"
+                      className="gh-profile-link"
                     >
-                      View GitHub Profile →
+                      <span>View GitHub Profile</span>
+                      <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </div>
-                </div>
-              )}
-            </motion.div>
+                )}
+              </div>
+            </motion.article>
           </div>
         )}
       </div>

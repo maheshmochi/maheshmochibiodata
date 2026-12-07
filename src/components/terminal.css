@@ -1,0 +1,295 @@
+/* =========================================================
+   GOOGLE-STYLE DEVELOPER TERMINAL (DARK & LIGHT MODE)
+   ========================================================= */
+
+.terminal-window {
+  --term-bg: #18191d;
+  --term-header-bg: #202124;
+  --term-toolbar-bg: #1e1f23;
+  --term-border: rgba(232, 234, 237, 0.12);
+  --term-divider: rgba(232, 234, 237, 0.08);
+  --term-text: #e8eaed;
+  --term-muted: #9aa0a6;
+  --term-prompt: #8ab4f8;
+  --term-accent: #81c995;
+  --term-error: #f28b82;
+  --term-chip-bg: rgba(232, 234, 237, 0.05);
+  --term-chip-border: rgba(232, 234, 237, 0.11);
+  --term-chip-hover-bg: rgba(138, 180, 248, 0.14);
+  --term-chip-hover-border: rgba(138, 180, 248, 0.4);
+  --term-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.25),
+    0 20px 44px -16px rgba(0, 0, 0, 0.6);
+
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--term-border);
+  background: var(--term-bg);
+  box-shadow: var(--term-shadow);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+html.light .terminal-window {
+  --term-bg: #ffffff;
+  --term-header-bg: #f8fafc;
+  --term-toolbar-bg: #f1f5f9;
+  --term-border: rgba(15, 23, 42, 0.11);
+  --term-divider: rgba(15, 23, 42, 0.08);
+  --term-text: #1e293b;
+  --term-muted: #64748b;
+  --term-prompt: #1a73e8;
+  --term-accent: #0f9d58;
+  --term-error: #d93025;
+  --term-chip-bg: #ffffff;
+  --term-chip-border: rgba(15, 23, 42, 0.12);
+  --term-chip-hover-bg: rgba(26, 115, 232, 0.08);
+  --term-chip-hover-border: rgba(26, 115, 232, 0.35);
+  --term-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.06),
+    0 14px 36px -12px rgba(15, 23, 42, 0.12);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--term-header-bg);
+  border-bottom: 1px solid var(--term-divider);
+}
+
+.terminal-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.terminal-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+}
+
+.terminal-dot-red {
+  background: #ef4444;
+  opacity: 0.85;
+}
+
+.terminal-dot-yellow {
+  background: #f59e0b;
+  opacity: 0.85;
+}
+
+.terminal-dot-green {
+  background: #10b981;
+  opacity: 0.85;
+}
+
+.terminal-title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--term-divider);
+  background: var(--term-chip-bg);
+  color: var(--term-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.terminal-title-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminal-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--term-accent);
+  flex-shrink: 0;
+}
+
+.terminal-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--term-chip-border);
+  background: var(--term-chip-bg);
+  color: var(--term-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.terminal-action-btn:hover {
+  color: var(--term-prompt);
+  border-color: var(--term-chip-hover-border);
+  background: var(--term-chip-hover-bg);
+}
+
+.terminal-body {
+  padding: 20px 22px;
+  height: 320px;
+  overflow-y: auto;
+  background: var(--term-bg);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  cursor: text;
+}
+
+.terminal-line {
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.terminal-line-cmd {
+  color: var(--term-prompt);
+  font-weight: 500;
+}
+
+.terminal-line-text {
+  color: var(--term-text);
+}
+
+.terminal-line-accent {
+  color: var(--term-accent);
+  font-weight: 600;
+}
+
+.terminal-line-error {
+  color: var(--term-error);
+}
+
+.terminal-prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--term-prompt);
+}
+
+.terminal-prompt-prefix {
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.terminal-input,
+html.light .terminal-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 2px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  background-color: transparent;
+  color: var(--term-text);
+  caret-color: var(--term-prompt);
+  font-family: var(--font-mono);
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.terminal-input::placeholder,
+html.light .terminal-input::placeholder {
+  color: var(--term-muted);
+  opacity: 0.7;
+}
+
+.terminal-chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--term-toolbar-bg);
+  border-top: 1px solid var(--term-divider);
+}
+
+.terminal-chips-label {
+  color: var(--term-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.terminal-chip {
+  padding: 5px 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--term-chip-border);
+  background: var(--term-chip-bg);
+  color: var(--term-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.terminal-chip:hover {
+  transform: translateY(-1px);
+  color: var(--term-prompt);
+  border-color: var(--term-chip-hover-border);
+  background: var(--term-chip-hover-bg);
+}
+
+.terminal-chip:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .terminal-window {
+    border-radius: 16px;
+  }
+
+  .terminal-header {
+    padding: 10px 12px;
+  }
+
+  .terminal-body {
+    padding: 16px 14px;
+    height: 280px;
+    font-size: 12.5px;
+  }
+
+  .terminal-chips-bar {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .terminal-chips-label {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .terminal-chip {
+    padding: 4px 10px;
+    font-size: 11.5px;
+  }
+}
