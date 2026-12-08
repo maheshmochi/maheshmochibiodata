@@ -1,17 +1,32 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
 import {
+  ArrowUpRight,
   ExternalLink,
   Github,
   Globe,
-  ArrowUpRight,
+  LayoutDashboard,
   Sparkles,
 } from 'lucide-react';
+
+interface ProjectItem {
+  title: string;
+  category: string;
+  number: string;
+  desc: string;
+  tech: string[];
+  github: string | null;
+  live: string | null;
+  adminUrl?: string | null;
+  status: string;
+  image: string;
+  imageAlt: string;
+}
 
 export default function Projects() {
   const { t } = useTranslation();
 
-  const projects = [
+  const projects: ProjectItem[] = [
     {
       title: 'React.js Portfolio Website',
       category: 'Personal Project',
@@ -25,22 +40,25 @@ export default function Projects() {
       imageAlt: 'Screenshot of Mahesh Mochi React.js Portfolio Website',
     },
     {
-      title: 'Hemani Beauty Parlour',
-      category: 'Beauty & Salon Website',
+      title: 'CraveBit – Food Delivery Management System',
+      category: 'Online Restaurant & Food Delivery App',
       number: '02',
-      desc: 'A beauty parlour website featuring salon aesthetics, bridal makeup showcases, beauty services, curated packages, image galleries, and an appointment booking experience with WhatsApp integration.',
+      desc: 'A Zomato-inspired online food delivery and restaurant ordering web application built with Core PHP and MySQL/MariaDB, featuring dynamic food listings, AJAX cart & order updates, and an integrated Admin Dashboard for managing orders, menus, customers, delivery riders, and reports.',
       tech: [
+        'Core PHP',
+        'MySQL / MariaDB',
         'HTML5',
         'CSS3',
-        'JavaScript',
-        'Responsive Design',
-        'WhatsApp Integration',
+        'Vanilla JavaScript',
+        'Fetch API / AJAX',
       ],
-      github: 'https://github.com/maheshmochi',
-      live: 'https://hemani-beauty-parlour.vercel.app/',
+      github: null,
+      live: 'https://cravebitonline.freedev.app/',
+      adminUrl: 'https://cravebitonline.freedev.app/admin/',
       status: 'Live',
-      image: '/projects/hemani-beauty.png',
-      imageAlt: 'Screenshot of Hemani Beauty Parlour website',
+      image: '/projects/cravebit-preview.jpg',
+      imageAlt:
+        'Desktop website preview of CraveBit online food delivery and restaurant ordering platform',
     },
   ];
 
@@ -62,7 +80,7 @@ export default function Projects() {
         >
           <div className="projects-heading-content">
             <div className="projects-eyebrow">
-              <Sparkles size={14} />
+              <Sparkles size={14} aria-hidden="true" />
               <span>Things I&apos;ve been building</span>
             </div>
 
@@ -84,9 +102,9 @@ export default function Projects() {
             rel="noopener noreferrer"
             className="btn-secondary"
           >
-            <Github size={16} />
+            <Github size={16} aria-hidden="true" />
             Explore GitHub
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </motion.div>
 
@@ -148,7 +166,7 @@ export default function Projects() {
                     aria-label={`Open ${project.title} live website`}
                     className="project-quick-link"
                   >
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -171,7 +189,7 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="project-actions">
+                <div className="project-actions flex-wrap">
                   {project.live ? (
                     <a
                       href={project.live}
@@ -179,9 +197,9 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="btn-primary project-live-button"
                     >
-                      <Globe size={15} />
+                      <Globe size={15} aria-hidden="true" />
                       {t('projects.live')}
-                      <ExternalLink size={13} />
+                      <ExternalLink size={13} aria-hidden="true" />
                     </a>
                   ) : (
                     <span className="project-building-label">
@@ -190,16 +208,43 @@ export default function Projects() {
                     </span>
                   )}
 
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} GitHub repository`}
-                    className="btn-secondary"
-                  >
-                    <Github size={16} />
-                    {t('projects.github')}
-                  </a>
+                  {project.adminUrl && (
+                    <a
+                      href={project.adminUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} Admin UI`}
+                      className="btn-secondary"
+                    >
+                      <LayoutDashboard size={15} aria-hidden="true" />
+                      <span>Admin UI</span>
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {project.github ? (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} GitHub repository`}
+                      className="btn-secondary"
+                    >
+                      <Github size={16} aria-hidden="true" />
+                      {t('projects.github')}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      aria-label={`${project.title} GitHub repository coming soon`}
+                      title="GitHub repository coming soon"
+                      className="btn-secondary opacity-75 cursor-not-allowed"
+                    >
+                      <Github size={16} aria-hidden="true" />
+                      <span>Coming Soon</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.article>
@@ -215,7 +260,7 @@ export default function Projects() {
             rel="noopener noreferrer"
           >
             Discover more on GitHub
-            <ExternalLink size={14} />
+            <ExternalLink size={14} aria-hidden="true" />
           </a>
         </div>
       </div>

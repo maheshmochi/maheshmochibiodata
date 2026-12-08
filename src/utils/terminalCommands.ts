@@ -77,7 +77,7 @@ export function resolveTerminalCommand(
           action: 'output',
           line: {
             type: 'text',
-            text: '1. React.js Portfolio Website\n2. Hemani Beauty Parlour',
+            text: '1. React.js Portfolio Website\n2. CraveBit – Food Delivery Management System (https://cravebitonline.freedev.app/)',
           },
         },
       };
