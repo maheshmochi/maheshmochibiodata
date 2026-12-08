@@ -33,8 +33,8 @@ export default function Projects() {
       number: '01',
       desc: 'A modern, responsive developer portfolio showcasing my skills, projects, and frontend development journey. Features a clean interface, smooth transitions, and layouts optimized for mobile, tablet, and desktop.',
       tech: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vite'],
-      github: 'https://github.com/maheshmochi',
-      live: 'https://myportfolioweb-d0cb.onrender.com',
+      github: 'https://github.com/maheshmochi/maheshmochibiodata',
+      live: 'https://maheshmochibiodata.vercel.app/',
       status: 'Live',
       image: '/projects/portfolio.png',
       imageAlt: 'Screenshot of Mahesh Mochi React.js Portfolio Website',
@@ -97,7 +97,7 @@ export default function Projects() {
           </div>
 
           <a
-            href="https://github.com/maheshmochi"
+            href="https://github.com/maheshmochi/maheshmochibiodata"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"
